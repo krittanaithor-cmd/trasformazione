@@ -332,7 +332,8 @@ body{min-height:100vh;min-height:100lvh;min-height:var(--fullh,100lvh)}
 .dy{padding:10px 0}.dy+.dy{border-top:.5px solid var(--ln)}.dy-h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.dy-h b{font-size:15px}.dy-h span{color:var(--mu);font-size:14px}
 .dy-h i{font-style:normal;font-size:12px;color:var(--or);background:rgba(191,169,158,.12);padding:2px 8px;border-radius:99px}.dy-h i.ok{color:#bfe3ec;background:rgba(111,179,196,.16)}
 .dy-n{margin:6px 0 0;font-size:15px;color:#fff}.dy.last{padding:4px 0 0}
-</style></head>
+#savedflash{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;z-index:95;padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600;color:#fff;background:rgba(111,179,196,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:all .25s;pointer-events:none}#savedflash.on{opacity:1;transform:translate(-50%,0)}
+.diag{font-size:11px;color:rgba(191,169,158,.55);margin-top:6px}</style></head>
 <body>
 <div id="wp"></div><div id="top"></div><main id="main"></main><div id="bot"></div>
 <div id="sheet"></div><div id="timer"></div>
@@ -2481,7 +2482,7 @@ function render(){
  let h='';
  if(S.view==='oggi')h=vOggi(); if(S.view==='scheda')h=vScheda(); if(S.view==='cibo')h=vCibo(); if(S.view==='attrezzi')h=vAttrezzi(); if(S.view==='progressi')h=vProg();
  $('#top').innerHTML=header(); m.innerHTML=h; $('#bot').innerHTML=nav(); mount(m); window.scrollTo(0,0);syncBadge();
- setWallpaper(S.view==='oggi');
+ setWallpaper(S.view==='oggi');setTimeout(()=>window.__fix&&window.__fix(),300);
  if(S.view==='progressi')drawChart();
 }
 function posterFor(id){const v=vidFor(id);return v?v.replace('video/','img/').replace('.mp4','.jpg'):null}
@@ -2504,7 +2505,7 @@ function vOggi(){
  const ws=weekStats(S.prof);const l=store.get('body_'+S.prof,[]);const pr=d?dayProgress(d):null;
  let h=`<div class="home"><section class="hm-h"><div class="kick">${dateS}</div><h1>Ciao ${nm}</h1>
  <p>${'Settimana '+Math.min(weekNo(S.prof),blockLen(p))+' di '+blockLen(p)+' · '}${d?(pr.done?`Allenamento in corso · ${pr.done} di ${d.ex.length} esercizi`:'Oggi si allena'):`Oggi recupero · ${DAYL[next.d].toLowerCase()} ${next.name.split('·')[0].trim()}`}</p></section>
- <div class="nxt lg" data-open-day="${tgt.d}"><div class="ph">${dayThumb(tgt)}</div><div style="flex:1;min-width:0"><small>${d?'ALLENAMENTO DI OGGI':'PROSSIMO ALLENAMENTO'}</small><h3>${tgt.name}</h3><p>${d?'Oggi':DAYL[tgt.d]} · ${tgt.ex.length} esercizi · ${estMin(tgt)} min</p></div></div>
+ ${(()=>{const v=window.__VH||{};return navigator.standalone?`<div class="diag">diag ${v.ih}·${v.vv}·${v.sh}·${v.sb}·${document.documentElement.scrollHeight}·${Math.round((document.querySelector('nav')||{getBoundingClientRect:()=>({top:0})}).getBoundingClientRect().top)}</div>`:''})()}<div class="nxt lg" data-open-day="${tgt.d}"><div class="ph">${dayThumb(tgt)}</div><div style="flex:1;min-width:0"><small>${d?'ALLENAMENTO DI OGGI':'PROSSIMO ALLENAMENTO'}</small><h3>${tgt.name}</h3><p>${d?'Oggi':DAYL[tgt.d]} · ${tgt.ex.length} esercizi · ${estMin(tgt)} min</p></div></div>
  <div class="duo"><div class="lg"><small>Allenamenti salvati</small><b>${weekSummary(S.prof,mondayOf()).n} di ${p.days.length}</b><div class="bar"><i style="width:${Math.min(100,weekSummary(S.prof,mondayOf()).n/p.days.length*100)}%"></i></div></div>
  <div class="lg" data-view="progressi" style="cursor:pointer"><small>Peso</small><b>${l.length?l[l.length-1].w+' kg':'— kg'}</b><p>${l.length?'Ultima: '+ddmm(l[l.length-1].d):'Pesati domattina'}</p></div></div>`;
  if(!d)h+=`<div class="card lg"><div class="kick">Oggi niente pesi</div><ul class="tick">${S.prof==='lei'?'<li>Fai 8.000 passi (o 30\' di camminata sul tapis roulant)</li><li>Stretching 10\' per anche e femorali</li>':'<li>Recupera: è il giorno in cui il muscolo cresce</li><li>Cammina 20–30\' (aiuta il recupero)</li>'}</ul></div>`;
@@ -2767,16 +2768,21 @@ document.addEventListener('click',ev=>{
  if(t.dataset.set!==undefined){const k=+t.dataset.set;const {e,cur}=saveSet(k,'ok');const sc=$('#sheet').scrollTop;drawEx();$('#sheet').scrollTop=sc;if(cur.sets[k].ok)startTimer(e.rest);return}
  if(t.hasAttribute('data-3d')){store.set('use3d',!store.get('use3d',true));const sc=$('#sheet').scrollTop;drawEx();$('#sheet').scrollTop=sc;return}
  if(t.dataset.tag!==undefined){saveNote('tag',t.dataset.tag);t.classList.toggle('on');return}
- if(t.dataset.rpe!==undefined){const l=store.get('sess_'+S.prof,[]);let s=l.find(x=>x.date===today());if(!s){s={date:today(),day:S.day};l.push(s)}s.rpe=+t.dataset.rpe;s.u=Date.now();saveSess(S.prof,l);document.querySelectorAll('.rpe button').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(t.dataset.rpe!==undefined){const l=store.get('sess_'+S.prof,[]);let s=l.find(x=>x.date===today());if(!s){s={date:today(),day:S.day};l.push(s)}s.rpe=+t.dataset.rpe;if(S.day!=null)s.day=S.day;s.u=Date.now();saveSess(S.prof,l);flashSaved();document.querySelectorAll('.rpe button').forEach(b=>b.classList.toggle('on',b===t));return}
  if(t.hasAttribute('data-export')){const txt=exportData(S.prof);const box=$('#exportbox');box.value=txt;box.classList.remove('hidden');box.select();
   (navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{t.textContent='Copiato ✓ ora incollalo su WhatsApp'},()=>{t.textContent='Seleziona il testo qui sotto e copialo'}))||(t.textContent='Seleziona il testo qui sotto e copialo');return}
  if(t.hasAttribute('data-import')){try{const r=importData($('#importbox').value);$('#impmsg').textContent=`Importate ${r.n} sedute di ${PROFILES[r.prof].name} ✓`}catch(e){$('#impmsg').textContent='Testo non valido: incolla tutto il messaggio, dall\'inizio alla fine.'}return}
  if(t.dataset.tm!==undefined){const v=+t.dataset.tm;if(v===0){clearInterval(TM.id);$('#timer').classList.remove('show')}else{TM.end+=v*1000;TM.total=Math.max(TM.total,Math.round((TM.end-Date.now())/1000));tick()}return}
  if(t.hasAttribute('data-addw')){const w=parseFloat(($('#inW').value||'').replace(',','.'));const v=parseFloat(($('#inV').value||'').replace(',','.'));if(!w)return;const l=store.get('body_'+S.prof,[]);l.push({d:today(),w,v:isNaN(v)?null:v,u:Date.now()});saveBody(S.prof,l);render();return}
 });
+
+let NT=null;function saveSessNote(v){const l=store.get('sess_'+S.prof,[]);let s=l.find(x=>x.date===today());if(!s){s={date:today(),day:S.day};l.push(s)}if(S.day!=null&&s.day==null)s.day=S.day;s.note=v;s.u=Date.now();saveSess(S.prof,l);flashSaved()}
+function flashSaved(){let b=document.getElementById('savedflash');if(!b){b=document.createElement('div');b.id='savedflash';document.body.appendChild(b)}b.textContent='Salvato ✓';b.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),1300)}
+document.addEventListener('input',ev=>{const i=ev.target;if(i.id==='sessnote'){clearTimeout(NT);NT=setTimeout(()=>saveSessNote(i.value),400)}if(i.id==='exnote'){clearTimeout(NT);NT=setTimeout(()=>{saveNote('note',i.value);flashSaved()},400)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){const a=document.getElementById('sessnote'),b=document.getElementById('exnote');if(a&&a.value)saveSessNote(a.value);if(b&&b.value)saveNote('note',b.value)}});
 document.addEventListener('change',ev=>{const i=ev.target;if(i.dataset&&i.dataset.f){saveSet(+i.dataset.k,i.dataset.f,i.value)}
  if(i.id==='exnote')saveNote('note',i.value);
- if(i.id==='sessnote'){const l=store.get('sess_'+S.prof,[]);let s=l.find(x=>x.date===today());if(!s){s={date:today(),day:S.day};l.push(s)}s.note=i.value;s.u=Date.now();saveSess(S.prof,l)}});
+ if(i.id==='sessnote')saveSessNote(i.value)});
 
 // misura l'altezza davvero visibile (bug iOS 26 nelle app sulla Home: dopo la tastiera o all'avvio
 // la vista resta accorciata e compare una banda in basso). Rimisura e, se serve, forza WebKit a ricalcolare.
@@ -2784,7 +2790,8 @@ document.addEventListener('change',ev=>{const i=ev.target;if(i.dataset&&i.datase
  let maxH=0;
  function H(){const vv=window.visualViewport;return Math.round(vv?Math.min(innerHeight,vv.height):innerHeight)}
  function fix(){const h=H();maxH=Math.max(maxH,h);const sb=pr.offsetHeight||0;const full=h>=screen.height-4;
-  de.style.setProperty('--vh',h+'px');de.style.setProperty('--fullh',Math.max(screen.height,innerHeight,maxH)+'px');window.__VH={h,maxH,sh:screen.height,ih:innerHeight,vv:window.visualViewport&&Math.round(visualViewport.height),sb}}
+  de.style.setProperty('--vh',h+'px');de.style.setProperty('--fullh',Math.max(screen.height,innerHeight,maxH)+'px');window.__VH={h,maxH,sh:screen.height,ih:innerHeight,vv:window.visualViewport&&Math.round(visualViewport.height),sb};const dg=document.querySelector('.diag');if(dg){const n=document.querySelector('nav');dg.textContent='diag '+innerHeight+'·'+window.__VH.vv+'·'+screen.height+'·'+sb+'·'+document.documentElement.scrollHeight+'·'+(n?Math.round(n.getBoundingClientRect().top)+'-'+Math.round(n.getBoundingClientRect().bottom):'-')}}
+ window.__fix=fix;
  function remeasure(){const y=scrollY;const sh=document.getElementById('sheet');const sy=sh?sh.scrollTop:0;document.body.style.display='none';void document.body.offsetHeight;document.body.style.display='';window.scrollTo(0,y);if(sh)sh.scrollTop=sy;setTimeout(fix,60);setTimeout(fix,400)}
  window.__remeasure=remeasure;
  fix();addEventListener('resize',fix);const vv0=window.visualViewport;vv0&&vv0.addEventListener('resize',fix);addEventListener('orientationchange',()=>setTimeout(fix,300));
