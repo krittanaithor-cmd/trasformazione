@@ -2374,19 +2374,20 @@ function vDay(dn){
  const p=P();const d=p.plan.find(x=>x.d==dn);const ph=phaseIdx();
  let h=`<button class="back" data-view="scheda">← Scheda</button><section class="hero sm"><div class="kick">${DAYL[d.d]} · ${p.phases[ph].t}</div><h1>${d.name}</h1><p class="muted">${d.sub} · ~${estMin(d)} min</p></section>
  <div class="card warm"><b>Riscaldamento (6–8')</b><p class="small">5' di cyclette o tapis + 2 serie leggere del primo esercizio (12 rip con il 40%, 6 rip con il 70%).</p></div>`;
- h+=d.ex.map((e,i)=>{const x=LIB[e.id];const done=todayDone(e.id);
+ h+=d.ex.map((e,i)=>{const x=LIB[e.id];const nS=isNaN(e.s)?1:+e.s;const okN=okSets(e.id);const done=okN>=nS;
   return `<div class="exrow ${done?'done':''}" data-ex="${i}">
   <div class="thumb">${stage(x.an,x.m,{off:i*450,cls:'mini'})}</div>
   <div class="exinfo"><div class="num">${String(i+1).padStart(2,'0')}</div><h4>${x.n}</h4>
   <div class="srr"><b>${e.s}×${e.r}</b><span>⏱ ${e.rest?fmtRest(e.rest):'—'}</span>${e.tempo?`<span>tempo ${e.tempo}</span>`:''}</div>
-  <div class="chips">${x.m.map(m=>`<span class="chip">${m}</span>`).join('')}</div></div><div class="chev">${done?'✓':'›'}</div></div>`}).join('');
+  <div class="chips">${x.m.map(m=>`<span class="chip">${m}</span>`).join('')}</div></div><div class="chev">${done?'✓':okN?`<small style="font-size:12px;color:var(--or)">${okN}/${nS}</small>`:'›'}</div></div>`}).join('');
  const ss=store.get('sess_'+S.prof,[]).find(s=>s.date===today())||{};
  h+=`<div class="card"><div class="kick">Chiudi la seduta</div><p class="small muted">Quanto è stata dura oggi? (1 = facile, 10 = al limite)</p>
  <div class="rpe">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="${ss.rpe===n?'on':''}" data-rpe="${n}">${n}</button>`).join('')}</div>
  <textarea id="sessnote" data-sessnote placeholder="Sonno, energia, dolori, cose da ricordare…">${ss.note||''}</textarea></div>`;
  return h;
 }
-function todayDone(id){const l=store.get(`log_${S.prof}_${id}`,[]);const t=today();return l.some(x=>x.date===t&&x.sets.length)}
+function okSets(id){const l=store.get(`log_${S.prof}_${id}`,[]);const t=today();const c=l.find(x=>x.date===t);return c?(c.sets||[]).filter(z=>z&&z.ok).length:0}
+function todayDone(id,n){const k=okSets(id);return n?k>=n:k>0}
 
 // ---------- Dettaglio esercizio ----------
 let EX={day:null,i:0,wrong:false,vi:-1};
