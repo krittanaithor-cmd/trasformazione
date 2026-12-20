@@ -6,7 +6,7 @@
 <script type="importmap">{"imports": {"three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/"}}</script>
 <link href="fonts/fonts.css" rel="stylesheet"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Trasformazione"><meta name="theme-color" content="#07090c">
 <style>
-:root{--bg:#0b0d10;--s1:#14181e;--s2:#1b2028;--ln:#262c36;--tx:#e9edf2;--mu:#8b94a3;--or:#ff8a3d;--or2:#ffb27d;--gr:#3dff9a;--rd:#ff4d5e;--cy:#5ad1ff}
+:root{--bg:#07090c;--s1:#11151b;--s2:#181d24;--ln:rgba(255,255,255,.075);--tx:#eef1f5;--mu:#8d96a3;--or:#ff2d37;--or2:#ff8a90;--gr:#5fd39a;--rd:#ff2d37;--cy:#9fb3cc;--wh:#ffffff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 Inter,system-ui,sans-serif}
 body.lock{overflow:hidden}
@@ -153,6 +153,47 @@ html,body{overflow-x:hidden}header{gap:8px}.seg{flex:none}.brand{min-width:0}@me
 .dim{position:absolute;right:10px;bottom:10px;z-index:3;font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:99px;background:#0d1014cc;border:1px solid var(--ln);color:var(--mu)}
 .hint3d{position:absolute;left:12px;bottom:12px;z-index:2;font-size:11px;color:#6f7783;display:none}.is3d .hint3d{display:block}
 .stagewrap:has(.vtip) .dim,.stagewrap:has(.vtip) .hint3d{bottom:56px}
+
+/* ===== Stile 2026: schermata esercizio ===== */
+.kick{color:var(--mu);letter-spacing:.18em;font-weight:600}
+.cta{background:#fff;color:#07090c;box-shadow:none;font-weight:600;border-radius:18px}
+.seg button.on{background:#fff;color:#07090c}nav button.on{color:#fff}
+#sheet{padding:0 0 140px}#sheet>.shbody{padding:0 18px}
+.xh{position:relative;height:min(62vh,560px);margin:0 auto;max-width:640px;overflow:hidden;background:#05070a}
+.xh video,.xh .v3d,.xh .stage2d{position:absolute;inset:0;width:100%;height:100%}
+.xh video{object-fit:cover;object-position:50% 58%}
+.xh .stage2d{display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 70% at 50% 40%,#1a1f27,#07090c)}.xh .stage2d svg{width:100%;height:auto}
+.xh.bad .stage2d{background:radial-gradient(90% 70% at 50% 40%,#2a1014,#07090c)}
+.xh:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,9,12,.6),transparent 20%,transparent 66%,#07090c)}
+.xh-top{position:absolute;z-index:4;left:14px;right:14px;top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gl{background:rgba(18,22,28,.62);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.09);color:#fff}
+.xh-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:17px;flex:none}
+.xh-btn:disabled{opacity:.3}
+.prog{display:flex;gap:4px;flex:1;justify-content:center}.prog i{height:4px;flex:1;max-width:26px;border-radius:3px;background:rgba(255,255,255,.22)}.prog i.d{background:#fff}.prog i.c{background:var(--or)}
+.xh-bot{position:absolute;z-index:4;left:14px;right:14px;bottom:48px;display:flex;justify-content:flex-start;align-items:flex-end;gap:8px}
+.xh-mode{position:absolute;z-index:4;left:0;right:0;top:calc(62px + env(safe-area-inset-top));display:flex;justify-content:center}
+.mseg{display:flex;padding:3px;border-radius:99px}.mseg button{padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;color:#c9d0da}.mseg button.on{background:#fff;color:#07090c}
+.mseg button.bad.on{background:var(--or);color:#fff}
+.v3c{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.v3c .row{display:flex;gap:6px}.v3c button{padding:7px 11px;border-radius:99px;font-size:12px;font-weight:600}.v3c button.on{background:#fff;color:#07090c;border-color:#fff}
+.hint{position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px;padding:8px 12px;border-radius:99px;pointer-events:none;animation:fadeh 2.6s forwards}
+@keyframes fadeh{0%,70%{opacity:1}100%{opacity:0}}
+.xt{padding:4px 18px 0;max-width:640px;margin:0 auto;position:relative;z-index:2;margin-top:-34px}
+.mchip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.07);color:#d6dbe2}
+.mchip:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--or);box-shadow:0 0 10px var(--or)}
+.xt h2{font-size:42px;line-height:.92;font-weight:700;margin:12px 0 0;letter-spacing:.2px}
+.xstats{display:flex;gap:22px;margin:16px 0 4px}.xstats small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);font-weight:600}
+.xstats b{display:block;font-family:'Barlow Condensed';font-size:27px;font-weight:700;line-height:1.1;margin-top:3px}
+.shbody .card{background:var(--s1)}
+.setrow{border-radius:16px;padding:8px 9px}.setrow.ok{border-color:rgba(255,45,55,.35);background:rgba(255,45,55,.08)}
+.setrow.ok .setok{background:var(--or);color:#fff;border-color:var(--or)}
+.setrow .sn{background:rgba(255,255,255,.06)}
+.setok{background:#fff;color:#07090c;border-color:#fff}
+.note{background:rgba(255,255,255,.04);border-color:var(--ln)}.note.hot{background:rgba(255,45,55,.08);border-color:rgba(255,45,55,.3);color:#ffd3d5}
+ul.tick li:before{color:#fff}
+.vars button.on{border-color:#fff;background:rgba(255,255,255,.06)}.vars button.on b{color:#fff}
+.tagrow button.on{background:rgba(255,45,55,.12);border-color:var(--or);color:#ffd3d5}
+.rpe button.on{background:#fff;color:#07090c;border-color:#fff}
 </style></head>
 <body>
 <div id="top"></div><main id="main"></main><div id="bot"></div>
@@ -2349,9 +2390,12 @@ function todayDone(id){const l=store.get(`log_${S.prof}_${id}`,[]);const t=today
 
 // ---------- Dettaglio esercizio ----------
 let EX={day:null,i:0,wrong:false,vi:-1};
-function openEx(dn,i){EX={day:dn,i,wrong:false,vi:-1};drawEx();$('#sheet').classList.add('open');document.body.classList.add('lock')}
-function closeEx(){unmount3D();$('#sheet').classList.remove('open');document.body.classList.remove('lock');if(S.view==='day')renderDay()}
+function openEx(dn,i){EX={day:dn,i,wrong:false,vi:-1,mode:EX.mode||'video',view:'tre',spd:1,play:true};drawEx();$('#sheet').classList.add('open');document.body.classList.add('lock')}
+function closeEx(){unmount3D();unmountV3();$('#sheet').classList.remove('open');document.body.classList.remove('lock');if(S.view==='day')renderDay()}
 const VID={panca_incl_db:{m:'video/panca_incl_db_m.mp4'},hip_thrust:{m:'video/hip_thrust_m.mp4',f:'video/hip_thrust_f.mp4'}};
+const GLB={panca_incl_db:{m:'glb/panca_incl_db_m.glb'}};
+function glbFor(id){const v=GLB[id];if(!v)return null;const sx=S.prof==='lei'?'f':'m';return v[sx]||v.m||v.f||null}
+let V3=null;function unmountV3(){if(V3){V3.dispose();V3=null}}
 function vidFor(id){const v=VID[id];if(!v)return null;const sx=S.prof==='lei'?'f':'m';return v[sx]||v.m||v.f||null}
 function drawEx(){
  const p=P();const d=p.plan.find(x=>x.d==EX.day);const e=d.ex[EX.i];const x=LIB[e.id];const ph=phaseIdx();
@@ -2369,12 +2413,18 @@ function drawEx(){
  const tags=cur.tags||[];
  const noteHtml=`<div class="kick pad">Note di oggi</div><div class="tagrow">${TAGS.map(t=>`<button class="${tags.includes(t)?'on':''}" data-tag="${t}">${t}</button>`).join('')}</div><textarea id="exnote" data-note placeholder="Es. movimento strano alla spalla dx sulla 3ª serie, macchina diversa, sensazioni…">${cur.note||''}</textarea>`;
  const vv=EX.vi>=0?x.v[EX.vi]:null;const vid=vidFor(e.id);
- $('#sheet').innerHTML=`<div class="sh-top"><button class="x" data-close>✕</button><div class="pager">${EX.i+1} / ${d.ex.length}</div><div class="sh-nav"><button data-exnav="-1" ${EX.i?'':'disabled'}>‹</button><button data-exnav="1" ${EX.i<d.ex.length-1?'':'disabled'}>›</button></div></div>
- <div class="stagewrap ${EX.wrong?'bad':'good'}">${vid&&!EX.wrong?`<video class="exvid" src="${vid}" autoplay loop muted playsinline preload="auto"></video>`:stage(x.an,x.m,{wrong:EX.wrong})}<div class="bm">${bodyMap(x.m,x.m2)}</div><div class="badge">${EX.wrong?'✕':'✓'}</div>
- ${vv?`<div class="vtip"><b>${vv[0]}</b> → ${vv[1]}</div>`:''}${!vid&&window.has3D&&has3D(e.id)&&!EX.wrong?`<button class="dim" data-3d>${store.get('use3d',true)?'Vista 2D':'Vista 3D'}</button><span class="hint3d">Trascina per ruotare</span>`:''}</div>
- <div class="toggle"><button class="${!EX.wrong?'on g':''}" data-wrong="0">✓ Corretto</button><button class="${EX.wrong?'on r':''}" data-wrong="1">✕ Errore comune</button></div>
- <div class="shbody"><h2>${x.n}</h2>${x.src?`<div class="src">Fonte: ${x.src}</div>`:''}
- <div class="bigsrr"><div><b>${e.s}</b><small>serie</small></div><div><b>${e.r}</b><small>ripetizioni</small></div><div><b>${e.rest?fmtRest(e.rest):'—'}</b><small>recupero</small></div>${e.tempo?`<div><b>${e.tempo}</b><small>tempo</small></div>`:''}</div>
+ const glb=glbFor(e.id);const has3=!!glb;if(EX.mode==='3d'&&!has3)EX.mode='video';
+ const mode=EX.wrong?'wrong':(EX.mode==='3d'?'3d':(vid?'video':'2d'));
+ const media=mode==='video'?`<video src="${vid}" autoplay loop muted playsinline preload="auto"></video>`:mode==='3d'?`<div class="v3d"></div>${store.get('hint3d',0)<3?'<div class="hint gl">Trascina per ruotare · due dita per zoom</div>':''}`:`<div class="stage2d">${stage(x.an,x.m,{wrong:EX.wrong})}</div>`;
+ const v3c=mode==='3d'?`<div class="v3c"><div class="row">${[['tre','3/4'],['lato','Lato'],['fronte','Fronte'],['alto','Alto']].map(([k,l])=>`<button class="gl ${EX.view===k?'on':''}" data-v3view="${k}">${l}</button>`).join('')}</div><div class="row"><button class="gl" data-v3play>${EX.play?'❚❚ Pausa':'▶ Play'}</button><button class="gl ${EX.spd<1?'on':''}" data-v3spd>Lento 0,5×</button></div></div>`:'<span></span>';
+ const mseg=`<div class="mseg gl">${vid||!has3?`<button class="${mode==='video'||mode==='2d'?'on':''}" data-mode="video">Video</button>`:''}${has3?`<button class="${mode==='3d'?'on':''}" data-mode="3d">3D</button>`:''}<button class="bad ${EX.wrong?'on':''}" data-wrong="${EX.wrong?0:1}">Errore</button></div>`;
+ $('#sheet').innerHTML=`<div class="xh ${EX.wrong?'bad':''}">${media}
+ <div class="xh-top"><button class="xh-btn gl" data-close>✕</button><div class="prog">${d.ex.map((_,j)=>`<i class="${j<EX.i?'d':j===EX.i?'c':''}"></i>`).join('')}</div><div style="display:flex;gap:6px"><button class="xh-btn gl" data-exnav="-1" ${EX.i?'':'disabled'}>‹</button><button class="xh-btn gl" data-exnav="1" ${EX.i<d.ex.length-1?'':'disabled'}>›</button></div></div>
+ <div class="xh-mode">${mseg}</div><div class="xh-bot">${v3c}</div></div>
+ <div class="xt"><span class="mchip">${EX.wrong?'Errore comune · guarda cosa evitare':x.m.join(' · ')}</span><h2>${x.n}</h2>
+ <div class="xstats"><div><small>Serie</small><b>${e.s} × ${e.r}</b></div>${e.tempo?`<div><small>Tempo</small><b>${e.tempo}</b></div>`:''}<div><small>Recupero</small><b>${e.rest?fmtRest(e.rest):'—'}</b></div></div>
+ ${vv?`<div class="note hot"><b>${vv[0]}</b> → ${vv[1]}</div>`:''}${x.src?`<div class="src">Fonte: ${x.src}</div>`:''}</div>
+ <div class="shbody">
  ${e.note?`<div class="note">📌 ${e.note}</div>`:''}${ph>=1&&e.f2?`<div class="note hot">⚡ ${p.phases[1].t.split('·')[1]}: ${e.f2}</div>`:''}
  ${EX.wrong?`<div class="card red"><div class="kick">Errori da evitare</div><ul class="cross">${x.err.map(z=>`<li>${z}</li>`).join('')}</ul></div>`:`<div class="card"><div class="kick">Esecuzione</div><ul class="tick">${x.cue.map(z=>`<li>${z}</li>`).join('')}</ul></div>`}
  ${x.v.length?`<div class="kick pad">Varianti · cambia il muscolo che lavora</div><div class="vars">${x.v.map((v,j)=>`<button class="${EX.vi===j?'on':''}" data-var="${j}"><b>${v[0]}</b><span>${v[1]}</span></button>`).join('')}</div>`:''}
@@ -2385,9 +2435,9 @@ function drawEx(){
  <p class="muted small">Quando completi tutte le serie al massimo delle ripetizioni indicate, la volta dopo aumenta il carico (+2,5 kg sui fondamentali, +1 kg sui manubri).</p>
  ${EX.i<d.ex.length-1?`<button class="cta" data-exnav="1">Prossimo: ${LIB[d.ex[EX.i+1].id].n} →</button>`:`<button class="cta" data-close>Allenamento finito ✓</button>`}
  </div>`;
- mount($('#sheet'));
- if(!(vid&&!EX.wrong))mount3D($('#sheet .stagewrap'),e.id,x.m,x.m2,EX.wrong,S.prof==='lei'?'f':'m');
- else{const v=$('#sheet .exvid');if(v){v.play&&v.play().catch(()=>{})}}
+ mount($('#sheet'));unmountV3();
+ if(mode==='3d'){store.set('hint3d',store.get('hint3d',0)+1);import('./viewer3d.js').then(m=>{V3=m.mountViewer($('#sheet .v3d'),glb,{view:EX.view});V3.setSpeed(EX.spd);if(!EX.play)V3.pause()})}
+ else if(mode==='video'){const v=$('#sheet .xh video');if(v){v.play&&v.play().catch(()=>{})}}
 }
 function curEntry(){const p=P();const d=p.plan.find(x=>x.d==EX.day);const e=d.ex[EX.i];const key=`log_${S.prof}_${e.id}`;
  const log=store.get(key,[]);const t=today();let cur=log.find(l=>l.date===t);if(!cur){cur={date:t,sets:[]};log.push(cur)}return {e,log,cur}}
@@ -2475,8 +2525,12 @@ document.addEventListener('click',ev=>{
  if(t.dataset.ex!==undefined&&!t.matches('button')){openEx(S.day,+t.dataset.ex);return}
  if(t.dataset.phase!==undefined){store.set('phase_'+S.prof,+t.dataset.phase);render();return}
  if(t.hasAttribute('data-close')){closeEx();return}
- if(t.dataset.exnav){const d=P().plan.find(x=>x.d==EX.day);EX.i=Math.max(0,Math.min(d.ex.length-1,EX.i+ +t.dataset.exnav));EX.wrong=false;EX.vi=-1;drawEx();$('#sheet').scrollTo(0,0);return}
+ if(t.dataset.exnav){const d=P().plan.find(x=>x.d==EX.day);EX.i=Math.max(0,Math.min(d.ex.length-1,EX.i+ +t.dataset.exnav));EX.wrong=false;EX.vi=-1;unmountV3();drawEx();$('#sheet').scrollTo(0,0);return}
  if(t.dataset.wrong!==undefined){EX.wrong=t.dataset.wrong==='1';drawEx();return}
+ if(t.dataset.mode){EX.mode=t.dataset.mode;EX.wrong=false;drawEx();return}
+ if(t.dataset.v3view){EX.view=t.dataset.v3view;V3&&V3.view(EX.view);document.querySelectorAll('[data-v3view]').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(t.hasAttribute('data-v3play')){EX.play=V3?V3.toggle():!EX.play;t.textContent=EX.play?'❚❚ Pausa':'▶ Play';return}
+ if(t.hasAttribute('data-v3spd')){EX.spd=EX.spd<1?1:0.5;V3&&V3.setSpeed(EX.spd);t.classList.toggle('on',EX.spd<1);return}
  if(t.dataset.var!==undefined){EX.vi=EX.vi===+t.dataset.var?-1:+t.dataset.var;drawEx();return}
  if(t.dataset.set!==undefined){const k=+t.dataset.set;const {e,cur}=saveSet(k,'ok');const sc=$('#sheet').scrollTop;drawEx();$('#sheet').scrollTop=sc;if(cur.sets[k].ok)startTimer(e.rest);return}
  if(t.hasAttribute('data-3d')){store.set('use3d',!store.get('use3d',true));const sc=$('#sheet').scrollTop;drawEx();$('#sheet').scrollTop=sc;return}

@@ -15,7 +15,7 @@ export function mountViewer(el, url, opts={}){
   const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;sc.environmentIntensity=0.35;
   const cam=new THREE.PerspectiveCamera(32,W()/H(),0.05,50);
   const ctl=new OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.dampingFactor=0.08;ctl.enablePan=false;
-  ctl.minDistance=1.2;ctl.maxDistance=7;ctl.maxPolarAngle=Math.PI*0.53;
+  ctl.minDistance=1.2;ctl.maxDistance=9;ctl.maxPolarAngle=Math.PI*0.53;
   // luci come in Blender: key calda, rim blu, fill
   sc.add(new THREE.HemisphereLight(0x8a95a8,0x0a0c10,0.35));
   const key=new THREE.DirectionalLight(0xfff2e6,1.9);key.position.set(2.5,4,2.5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
@@ -44,7 +44,7 @@ export function mountViewer(el, url, opts={}){
     sc.add(root);
     const box=new THREE.Box3().setFromObject(root),c=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3());
     floor.position.set(c.x,box.min.y+0.002,c.z);
-    ctl.target.copy(c);const d=Math.max(sz.x,sz.y,sz.z)*1.45;
+    ctl.target.copy(c);const R=Math.max(sz.x,sz.y,sz.z)*0.5;c.y-=sz.y*0.04;ctl.target.copy(c);const vf=cam.fov*Math.PI/360;const hf=Math.atan(Math.tan(vf)*(cam.aspect||0.75));const d=R/Math.tan(Math.min(vf,hf))/1.0;
     const views={tre:[1.0,0.45,0.95],lato:[1.35,0.2,0],fronte:[0,0.25,1.35],alto:[0.35,1.35,0.35]};
     api.view=(n)=>{const v=views[n]||views.tre;cam.position.set(c.x+v[0]*d,c.y+v[1]*d,c.z+v[2]*d);ctl.update()};
     api.view(opts.view||'tre');
