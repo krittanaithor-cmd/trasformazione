@@ -324,11 +324,10 @@ ul.tick li{color:rgba(255,255,255,.86)}ul.tick li:before{color:var(--gr)}ul.cros
 .md h2{font-size:26px;margin:6px 0 4px}.md .md-ic{font-size:34px}.md .cta{margin-top:16px}
 .md .macros b{font-size:20px}.md .group .r{padding:9px 12px}
 
-/* iOS 26 app sulla Home: il sistema a volte accorcia l'area visibile e lascia una banda in basso.
-   La tab bar e i bottoni flottanti si posizionano dall'alto in base all'altezza reale misurata. */
-nav{bottom:auto!important;top:var(--navtop,calc(100vh - 80px - env(safe-area-inset-bottom)))}
-.cta.float{bottom:auto!important;top:calc(var(--navtop,calc(100vh - 80px)) - 64px)}
-#timer{bottom:auto!important;top:calc(var(--navtop,calc(100vh - 80px)) - 82px)}
+/* iOS 26 app sulla Home: i bottoni fissati in basso non vengono disegnati oltre la fine della pagina.
+   La pagina deve quindi essere sempre alta almeno quanto lo schermo intero. */
+html{min-height:100%;background:#0b0723}
+body{min-height:100vh;min-height:100lvh;min-height:var(--fullh,100lvh)}
 
 .dy{padding:10px 0}.dy+.dy{border-top:.5px solid var(--ln)}.dy-h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.dy-h b{font-size:15px}.dy-h span{color:var(--mu);font-size:14px}
 .dy-h i{font-style:normal;font-size:12px;color:var(--or);background:rgba(191,169,158,.12);padding:2px 8px;border-radius:99px}.dy-h i.ok{color:#bfe3ec;background:rgba(111,179,196,.16)}
@@ -2785,7 +2784,7 @@ document.addEventListener('change',ev=>{const i=ev.target;if(i.dataset&&i.datase
  let maxH=0;
  function H(){const vv=window.visualViewport;return Math.round(vv?Math.min(innerHeight,vv.height):innerHeight)}
  function fix(){const h=H();maxH=Math.max(maxH,h);const sb=pr.offsetHeight||0;const full=h>=screen.height-4;
-  de.style.setProperty('--navtop',(h-66-14-(full?sb:0))+'px');de.style.setProperty('--vh',h+'px');window.__VH={h,maxH,sh:screen.height,ih:innerHeight,vv:window.visualViewport&&Math.round(visualViewport.height),sb}}
+  de.style.setProperty('--vh',h+'px');de.style.setProperty('--fullh',Math.max(screen.height,innerHeight,maxH)+'px');window.__VH={h,maxH,sh:screen.height,ih:innerHeight,vv:window.visualViewport&&Math.round(visualViewport.height),sb}}
  function remeasure(){const y=scrollY;const sh=document.getElementById('sheet');const sy=sh?sh.scrollTop:0;document.body.style.display='none';void document.body.offsetHeight;document.body.style.display='';window.scrollTo(0,y);if(sh)sh.scrollTop=sy;setTimeout(fix,60);setTimeout(fix,400)}
  window.__remeasure=remeasure;
  fix();addEventListener('resize',fix);const vv0=window.visualViewport;vv0&&vv0.addEventListener('resize',fix);addEventListener('orientationchange',()=>setTimeout(fix,300));
