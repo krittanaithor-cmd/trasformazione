@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0d10"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#120a30"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>Trasformazione · Krittanai & Federica</title>
 <script type="importmap">{"imports": {"three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/"}}</script>
-<link href="fonts/fonts.css" rel="stylesheet"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Trasformazione"><meta name="theme-color" content="#07090c">
+<link href="fonts/fonts.css" rel="stylesheet"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Trasformazione">
 <style>
 :root{--bg:#07090c;--s1:#11151b;--s2:#181d24;--ln:rgba(255,255,255,.075);--tx:#eef1f5;--mu:#8d96a3;--or:#ff2d37;--or2:#ff8a90;--gr:#5fd39a;--rd:#ff2d37;--cy:#9fb3cc;--wh:#ffffff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -323,6 +323,12 @@ ul.tick li{color:rgba(255,255,255,.86)}ul.tick li:before{color:var(--gr)}ul.cros
 .md{position:relative;width:100%;max-width:420px;max-height:84vh;overflow-y:auto;border-radius:32px;padding:24px 20px 18px;background:rgba(40,30,90,.55)!important;text-align:left}
 .md h2{font-size:26px;margin:6px 0 4px}.md .md-ic{font-size:34px}.md .cta{margin-top:16px}
 .md .macros b{font-size:20px}.md .group .r{padding:9px 12px}
+
+/* iOS 26 app sulla Home: il sistema a volte accorcia l'area visibile e lascia una banda in basso.
+   La tab bar e i bottoni flottanti si posizionano dall'alto in base all'altezza reale misurata. */
+nav{bottom:auto!important;top:var(--navtop,calc(100vh - 80px - env(safe-area-inset-bottom)))}
+.cta.float{bottom:auto!important;top:calc(var(--navtop,calc(100vh - 80px)) - 64px)}
+#timer{bottom:auto!important;top:calc(var(--navtop,calc(100vh - 80px)) - 82px)}
 </style></head>
 <body>
 <div id="wp"></div><div id="top"></div><main id="main"></main><div id="bot"></div>
@@ -2750,6 +2756,13 @@ document.addEventListener('click',ev=>{
 document.addEventListener('change',ev=>{const i=ev.target;if(i.dataset&&i.dataset.f){saveSet(+i.dataset.k,i.dataset.f,i.value)}
  if(i.id==='exnote')saveNote('note',i.value);
  if(i.id==='sessnote'){const l=store.get('sess_'+S.prof,[]);let s=l.find(x=>x.date===today());if(!s){s={date:today(),day:S.day};l.push(s)}s.note=i.value;s.u=Date.now();saveSess(S.prof,l)}});
+
+// misura l'altezza davvero visibile (bug iOS 26 nelle app sulla Home)
+(function(){const pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom);pointer-events:none;visibility:hidden';document.documentElement.appendChild(pr);
+ function fix(){const vv=window.visualViewport;const h=Math.round(vv?Math.min(innerHeight,vv.height):innerHeight);const sb=pr.offsetHeight||0;const full=h>=screen.height-4;
+  document.documentElement.style.setProperty('--navtop',(h-66-14-(full?sb:0))+'px');document.documentElement.style.setProperty('--vh',h+'px')}
+ fix();addEventListener('resize',fix);const vv0=window.visualViewport;vv0&&vv0.addEventListener('resize',fix);addEventListener('orientationchange',()=>setTimeout(fix,300));
+ document.addEventListener('focusout',()=>setTimeout(fix,400));document.addEventListener('visibilitychange',()=>setTimeout(fix,200));setTimeout(fix,500);setTimeout(fix,1500)})();
 render();requestAnimationFrame(animLoop);initDB();setTimeout(checkRollover,800);
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script></body></html>
