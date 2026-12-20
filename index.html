@@ -317,6 +317,12 @@ ul.tick li{color:rgba(255,255,255,.86)}ul.tick li:before{color:var(--gr)}ul.cros
 .xt h2{font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-.6px}
 .xstats small{letter-spacing:.3px;color:var(--or);font-size:12px;text-transform:none;font-weight:500}.xstats b{font-size:24px}
 .shbody .card{background:var(--s1)}
+
+#modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px}#modal.show{display:flex}
+.md-bg{position:absolute;inset:0;background:rgba(8,5,25,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.md{position:relative;width:100%;max-width:420px;max-height:84vh;overflow-y:auto;border-radius:32px;padding:24px 20px 18px;background:rgba(40,30,90,.55)!important;text-align:left}
+.md h2{font-size:26px;margin:6px 0 4px}.md .md-ic{font-size:34px}.md .cta{margin-top:16px}
+.md .macros b{font-size:20px}.md .group .r{padding:9px 12px}
 </style></head>
 <body>
 <div id="wp"></div><div id="top"></div><main id="main"></main><div id="bot"></div>
@@ -2335,7 +2341,7 @@ const DAYN=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
 const DAYL=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
 let S={prof:store.get('prof','kri'),view:'oggi',day:null,phase:null};
 const P=()=>PROFILES[S.prof];
-const phaseIdx=()=>{const ph=store.get('phase_'+S.prof,0);return ph};
+const phaseIdx=()=>{const ph=store.get('phase_'+S.prof,null);if(ph!=null)return ph;try{return autoPhase(P(),weekNo(S.prof))}catch(e){return 0}};
 
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const ddmm=s=>s.slice(8,10)+'/'+s.slice(5,7);
@@ -2488,11 +2494,12 @@ function vOggi(){
  const now=new Date();const dateS=`${DAYL[wd]} ${now.getDate()} ${['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][now.getMonth()]}`;
  const ws=weekStats(S.prof);const l=store.get('body_'+S.prof,[]);const pr=d?dayProgress(d):null;
  let h=`<div class="home"><section class="hm-h"><div class="kick">${dateS}</div><h1>Ciao ${nm}</h1>
- <p>${d?(pr.done?`Allenamento in corso · ${pr.done} di ${d.ex.length} esercizi`:'Oggi si allena'):`Oggi recupero · ${DAYL[next.d].toLowerCase()} ${next.name.split('·')[0].trim()}`}</p></section>
+ <p>${'Settimana '+Math.min(weekNo(S.prof),blockLen(p))+' di '+blockLen(p)+' · '}${d?(pr.done?`Allenamento in corso · ${pr.done} di ${d.ex.length} esercizi`:'Oggi si allena'):`Oggi recupero · ${DAYL[next.d].toLowerCase()} ${next.name.split('·')[0].trim()}`}</p></section>
  <div class="nxt lg" data-open-day="${tgt.d}"><div class="ph">${dayThumb(tgt)}</div><div style="flex:1;min-width:0"><small>${d?'ALLENAMENTO DI OGGI':'PROSSIMO ALLENAMENTO'}</small><h3>${tgt.name}</h3><p>${d?'Oggi':DAYL[tgt.d]} · ${tgt.ex.length} esercizi · ${estMin(tgt)} min</p></div></div>
- <div class="duo"><div class="lg"><small>Settimana</small><b>${ws.sessions} di ${p.days.length}</b><div class="bar"><i style="width:${Math.min(100,ws.sessions/p.days.length*100)}%"></i></div></div>
+ <div class="duo"><div class="lg"><small>Allenamenti salvati</small><b>${weekSummary(S.prof,mondayOf()).n} di ${p.days.length}</b><div class="bar"><i style="width:${Math.min(100,weekSummary(S.prof,mondayOf()).n/p.days.length*100)}%"></i></div></div>
  <div class="lg" data-view="progressi" style="cursor:pointer"><small>Peso</small><b>${l.length?l[l.length-1].w+' kg':'— kg'}</b><p>${l.length?'Ultima: '+ddmm(l[l.length-1].d):'Pesati domattina'}</p></div></div>`;
  if(!d)h+=`<div class="card lg"><div class="kick">Oggi niente pesi</div><ul class="tick">${S.prof==='lei'?'<li>Fai 8.000 passi (o 30\' di camminata sul tapis roulant)</li><li>Stretching 10\' per anche e femorali</li>':'<li>Recupera: è il giorno in cui il muscolo cresce</li><li>Cammina 20–30\' (aiuta il recupero)</li>'}</ul></div>`;
+ if(weekNo(S.prof)>blockLen(p))h+=`<div class="card lg"><div class="kick">Blocco di 3 mesi completato</div><h4 style="margin-top:4px">È ora del cambio</h4><p style="margin-top:4px">Nuovi carichi, nuovi esercizi: il corpo si adatta, e cambiare lo fa ripartire verso l'obiettivo.</p><button class="cta" data-newblock>Inizia il nuovo blocco</button></div>`;
  if(d)h+=`<div class="card lg"><div class="kick">Fase attuale · ${ph.w}</div><h4 style="margin-top:4px">${ph.t}</h4><p style="margin-top:4px">${ph.d}</p></div>`;
  h+=`</div>`;
  if(d)h+=`<button class="cta float" data-open-day="${d.d}"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>${pr.ok?'Continua':'Inizia'}</button>`;
@@ -2527,11 +2534,56 @@ function vDay(dn){
  const ss=store.get('sess_'+S.prof,[]).find(s=>s.date===today())||{};
  h+=`<div class="card" style="margin-top:22px"><div class="kick">Chiudi la seduta</div><p class="small muted">Quanto è stata dura oggi? (1 = facile, 10 = al limite)</p>
  <div class="rpe">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="${ss.rpe===n?'on':''}" data-rpe="${n}">${n}</button>`).join('')}</div>
- <textarea id="sessnote" data-sessnote placeholder="Sonno, energia, dolori, cose da ricordare…">${ss.note||''}</textarea></div>`;
+ <textarea id="sessnote" data-sessnote placeholder="Sonno, energia, dolori, cose da ricordare…">${ss.note||''}</textarea>
+ <button class="cta" data-savews="${d.d}" style="margin-top:14px">${ss.saved?'Allenamento salvato ✓ · salva di nuovo':'Salva allenamento'}</button></div>`;
  const nxt=d.ex.findIndex(e=>okSets(e.id)<(isNaN(e.s)?1:+e.s));
  if(nxt>=0)h+=`<button class="cta float" data-ex="${nxt}"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>${pr.ok?'Continua':'Inizia'}</button>`;
  return h;
 }
+// ---------- Ciclo: allenamento → settimana → mese → blocco (3 mesi) ----------
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function mondayOf(s){const d=new Date((s||today())+'T12:00:00');const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return ds(d)}
+function addDays(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return ds(d)}
+function startOf(prof){return store.get('start_'+prof,null)}
+function weekNo(prof){const st=startOf(prof);if(!st)return 1;return Math.floor((new Date(mondayOf())-new Date(mondayOf(st)))/6048e5)+1}
+function blockLen(p){const m=(p.phases[p.phases.length-1].w||'').match(/(\d+)\D*$/);return m?+m[1]:13}
+function autoPhase(p,w){for(let i=0;i<p.phases.length;i++){const m=(p.phases[i].w||'').match(/(\d+)\D+(\d+)/);if(m&&w<=+m[2])return i}return p.phases.length-1}
+function sessSummary(prof,date){const p=PROFILES[prof];let sets=0,vol=0,ex=0;const ids=new Set(p.plan.flatMap(d=>d.ex.map(e=>e.id)));
+ for(const id of ids){const en=store.get(`log_${prof}_${id}`,[]).find(x=>x.date===date);if(!en)continue;const ok=(en.sets||[]).filter(s=>s&&(s.ok||(s.kg!=null&&s.r)));if(ok.length)ex++;sets+=ok.length;for(const s of ok)vol+=(s.kg||0)*(s.r||0)}
+ return {sets,vol:Math.round(vol),ex}}
+function weekSummary(prof,mon){const end=addDays(mon,7);const ss=store.get('sess_'+prof,[]).filter(s=>s.saved&&s.date>=mon&&s.date<end);
+ let sets=0,vol=0;const dates=new Set();for(const s of ss){dates.add(s.date);const k=sessSummary(prof,s.date);sets+=k.sets;vol+=k.vol}
+ const r=ss.filter(s=>s.rpe);return {mon,n:dates.size,sets,vol,rpe:r.length?+(r.reduce((a,b)=>a+b.rpe,0)/r.length).toFixed(1):null}}
+function improvements(prof,from,to){const p=PROFILES[prof];const out=[];const ids=[...new Set(p.plan.flatMap(d=>d.ex.map(e=>e.id)))];
+ for(const id of ids){if(unitOf(id)==='cardio')continue;const h=hist(prof,id).filter(x=>x.date>=from&&x.date<to);if(h.length<2)continue;const a=topSet(h[0]),b=topSet(h[h.length-1]);const d=e1rm(b)-e1rm(a);out.push({n:LIB[id].n,a,b,d:+d.toFixed(1)})}
+ return out.sort((x,y)=>y.d-x.d)}
+function modal(html){let m=$('#modal');if(!m){m=document.createElement('div');m.id='modal';document.body.appendChild(m)}
+ m.innerHTML=`<div class="md-bg" data-mdclose></div><div class="md lg">${html}<button class="cta" data-mdclose>Ok</button></div>`;m.classList.add('show')}
+function closeWeek(prof,mon,silent){const wl=store.get('weeks_'+prof,[]);if(wl.find(w=>w.mon===mon))return null;const w=weekSummary(prof,mon);if(!w.n)return null;
+ w.closed=today();wl.push(w);store.set('weeks_'+prof,wl);pushLater('weeks/'+prof,()=>({prof,entries:store.get('weeks_'+prof,[]),u:Date.now()}));
+ const p=PROFILES[prof];const nm=p.name.split(' ')[0];
+ let h=`<div class="md-ic">🌙</div><h2>Settimana chiusa</h2><p class="muted">Okay ${nm}, riposati. Ho preso nota di quello che hai fatto questa settimana: ti aspetto alla prossima.</p>
+ <div class="macros" style="margin-top:14px"><div><b>${w.n}/${p.days.length}</b><small>sedute</small></div><div><b>${w.sets}</b><small>serie</small></div><div><b>${(w.vol/1000).toFixed(1)}t</b><small>sollevate</small></div><div><b>${w.rpe??'–'}</b><small>fatica</small></div></div>`;
+ const closed=wl.length;
+ if(closed%4===0){const from=wl[wl.length-4].mon;const imp=improvements(prof,from,addDays(mon,7));const body=store.get('body_'+prof,[]).filter(x=>x.d>=from);
+  const mc={date:today(),from,weeks:wl.slice(-4).map(x=>x.n),imp:imp.slice(0,8),w0:body[0]?.w??null,w1:body[body.length-1]?.w??null};const ml=store.get('months_'+prof,[]);ml.push(mc);store.set('months_'+prof,ml);
+  h+=monthHtml(mc,prof)}
+ const wn=weekNo(prof);if(wn>blockLen(p))h+=`<div class="note hot" style="margin-top:12px"><b>Blocco di 3 mesi finito.</b> È ora di cambiare carichi ed esercizi: lo trovi in Home.</div>`;
+ if(!silent)modal(h);return w}
+function monthHtml(mc,prof){const sess=mc.weeks.reduce((a,b)=>a+b,0),tot=PROFILES[prof].days.length*4;
+ return `<div class="kick pad">Check del mese</div><p class="small">Sedute fatte: <b>${sess} di ${tot}</b>${mc.w0!=null&&mc.w1!=null?` · peso ${mc.w0} → <b>${mc.w1} kg</b>`:''}</p>
+ ${mc.imp.length?`<div class="group" style="margin-top:8px">${mc.imp.map(i=>`<div class="r" style="cursor:default"><div class="rt"><h4 style="font-size:15px">${i.n}</h4><p>${i.a.kg}×${i.a.r} → ${i.b.kg}×${i.b.r}</p></div><b class="pct ${i.d>0?'up':i.d<0?'down':''}" style="font-size:17px">${i.d>0?'+':''}${i.d} kg</b></div>`).join('')}</div><p class="small muted">Variazione del massimale stimato nelle ultime 4 settimane.</p>`:'<p class="small muted">Servono almeno due sedute per esercizio nel mese per vedere i miglioramenti.</p>'}`}
+function saveWorkout(dn){const p=P();const t=today();const l=store.get('sess_'+S.prof,[]);let s=l.find(x=>x.date===t);if(!s){s={date:t,day:dn};l.push(s)}
+ const k=sessSummary(S.prof,t);s.saved=true;s.day=dn;s.sets=k.sets;s.vol=k.vol;s.u=Date.now();saveSess(S.prof,l);
+ if(!startOf(S.prof))store.set('start_'+S.prof,t);
+ const mon=mondayOf(t);const wk=weekSummary(S.prof,mon);
+ if(wk.n>=p.days.length){closeWeek(S.prof,mon);return}
+ modal(`<div class="md-ic">💪</div><h2>Allenamento salvato</h2><p class="muted">${k.ex} esercizi · ${k.sets} serie · ${(k.vol/1000).toFixed(1)} tonnellate sollevate. Questa settimana: ${wk.n} di ${p.days.length}.</p><p class="small muted" style="margin-top:8px">Mangia bene e dormi: è lì che si cresce.</p>`)}
+function checkRollover(){for(const prof of Object.keys(PROFILES)){const thisMon=mondayOf();const ss=store.get('sess_'+prof,[]).filter(s=>s.saved&&s.date<thisMon);if(!ss.length)continue;
+  const last=mondayOf(ss.map(s=>s.date).sort().pop());const w=closeWeek(prof,last,prof!==S.prof);}}
+function newBlock(){store.set('start_'+S.prof,today());store.set('phase_'+S.prof,null);const bl=store.get('blocks_'+S.prof,[]);bl.push({start:today()});store.set('blocks_'+S.prof,bl);render();
+ modal(`<div class="md-ic">🔁</div><h2>Nuovo blocco iniziato</h2><p class="muted">Si riparte dalla settimana 1. Per cambiare esercizi e carichi apri Claude e scrivi: «nuovo blocco di allenamento per ${P().name}» con lo storico dei dati (Progressi → Copia i dati).</p>`)}
+
 function okSets(id){const l=store.get(`log_${S.prof}_${id}`,[]);const t=today();const c=l.find(x=>x.date===t);return c?(c.sets||[]).filter(z=>z&&z.ok).length:0}
 function todayDone(id,n){const k=okSets(id);return n?k>=n:k>0}
 
@@ -2637,6 +2689,8 @@ function weekStats(prof){const p=PROFILES[prof];const since=new Date(Date.now()-
   for(const en of store.get(`log_${prof}_${e.id}`,[])){if(en.date>sinceS){const n=(en.sets||[]).filter(s=>s&&(s.ok||(s.kg!=null&&s.r))).length;if(n){dates.add(en.date);for(const m of x.m)done[m]=(done[m]||0)+n}}}}
  const ss=store.get('sess_'+prof,[]).filter(s=>s.date>sinceS&&s.rpe);const rpe=ss.length?(ss.reduce((a,b)=>a+b.rpe,0)/ss.length).toFixed(1):null;
  return {sessions:dates.size,plan,done,rpe}}
+function weeksHtml(){const wl=store.get('weeks_'+S.prof,[]);const ml=store.get('months_'+S.prof,[]);const p=P();
+ return `<div class="kick pad">Settimane · blocco attuale</div><div class="card"><p class="small muted" style="margin:0 0 8px">Settimana ${Math.min(weekNo(S.prof),blockLen(p))} di ${blockLen(p)}${startOf(S.prof)?' · iniziato il '+ddmm(startOf(S.prof)):' · parte dal primo allenamento salvato'}</p>${wl.length?`<table class="tb">${[...wl].reverse().slice(0,8).map(w=>`<tr><td>Sett. del ${ddmm(w.mon)}</td><td>${w.n}/${p.days.length} sedute</td><td>${w.sets} serie</td><td>${(w.vol/1000).toFixed(1)} t</td></tr>`).join('')}</table>`:'<p class="muted small" style="margin:0">La prima settimana si chiude quando salvi l\'ultimo allenamento previsto (o lunedì successivo).</p>'}</div>${ml.length?`<div class="kick pad">Ultimo check mensile · ${ddmm(ml[ml.length-1].date)}</div><div class="card">${monthHtml(ml[ml.length-1],S.prof)}</div>`:''}`}
 function vProg(){
  const l=store.get('body_'+S.prof,[]);const p=P();const ws=weekStats(S.prof);
  const ids=[...new Set(p.plan.flatMap(d=>d.ex.map(e=>e.id)))].filter(id=>unitOf(id)!=='cardio');
@@ -2648,6 +2702,7 @@ function vProg(){
  <div class="kick pad">Ultimi 7 giorni</div>
  <div class="macros"><div><b>${ws.sessions}/${p.days.length}</b><small>sedute</small></div><div><b>${ws.rpe??'–'}</b><small>fatica media</small></div><div><b>${rows.length}</b><small>esercizi tracciati</small></div><div><b>${l.length>1?((l[l.length-1].w-l[0].w)>0?'+':'')+(l[l.length-1].w-l[0].w).toFixed(1):'–'}</b><small>kg dal via</small></div></div>
  <div class="card"><div class="kick">Serie fatte / previste per muscolo</div><div class="vol">${Object.entries(ws.plan).sort((a,b)=>b[1]-a[1]).map(([m,v])=>{const d=ws.done[m]||0;return `<div class="vr"><span>${m}</span><i style="--w:${Math.min(100,d/v*100)}%"></i><b>${d}/${v}</b></div>`}).join('')}</div></div>
+ ${weeksHtml()}
  <div class="kick pad">Esercizi · dalla partenza a oggi</div>
  ${rows.length?rows.map(({id,tr})=>`<div class="card prow"><div class="pl"><h4>${LIB[id].n}</h4><p class="small muted">${tr.f.kg} → <b class="w">${tr.l.kg} kg</b> · ${tr.h.length} sedute · stesso carico da ${tr.wk} sett.</p></div><div class="pct ${tr.pct>0?'up':tr.pct<0?'down':''}">${tr.pct>0?'+':''}${tr.pct}%</div>${spark(tr.h.map(x=>topSet(x).kg),300,46)}</div>`).join(''):'<div class="card"><p class="muted">Quando registri le serie, qui vedi ogni esercizio dalla partenza a oggi.</p></div>'}
  <div class="card"><div class="kick">Storico peso</div>${l.length?`<table class="tb">${[...l].reverse().slice(0,20).map(x=>`<tr><td>${ddmm(x.d)}</td><td>${x.w} kg</td><td>${x.v?x.v+' cm':''}</td></tr>`).join('')}</table>`:'<p class="muted">Ancora nessuna misurazione.</p>'}</div>
@@ -2665,7 +2720,10 @@ function drawChart(){const l=store.get('body_'+S.prof,[]);const c=$('#chart');if
 // ---------- Eventi ----------
 function renderDay(){S.view='day';setWallpaper(false);$('#top').innerHTML=header('day');$('#main').innerHTML=vDay(S.day);$('#bot').innerHTML=nav();mount($('#main'));syncBadge()}
 document.addEventListener('click',ev=>{
- const t=ev.target.closest('button,[data-open-day],[data-ex],[data-view]');if(!t)return;
+ const t=ev.target.closest('button,[data-open-day],[data-ex],[data-view],[data-mdclose]');if(!t)return;
+ if(t.hasAttribute('data-mdclose')){$('#modal').classList.remove('show');return}
+ if(t.dataset.savews){saveWorkout(+t.dataset.savews);renderDay();return}
+ if(t.hasAttribute('data-newblock')){newBlock();return}
  if(t.dataset.prof){S.prof=t.dataset.prof;store.set('prof',S.prof);S.view==='day'?(S.view='scheda',render()):render();return}
  if(t.dataset.view){S.view=t.dataset.view;render();return}
  if(t.dataset.openDay){S.day=+t.dataset.openDay;renderDay();window.scrollTo(0,0);return}
@@ -2692,6 +2750,6 @@ document.addEventListener('click',ev=>{
 document.addEventListener('change',ev=>{const i=ev.target;if(i.dataset&&i.dataset.f){saveSet(+i.dataset.k,i.dataset.f,i.value)}
  if(i.id==='exnote')saveNote('note',i.value);
  if(i.id==='sessnote'){const l=store.get('sess_'+S.prof,[]);let s=l.find(x=>x.date===today());if(!s){s={date:today(),day:S.day};l.push(s)}s.note=i.value;s.u=Date.now();saveSess(S.prof,l)}});
-render();requestAnimationFrame(animLoop);initDB();
+render();requestAnimationFrame(animLoop);initDB();setTimeout(checkRollover,800);
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script></body></html>
