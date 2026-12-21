@@ -42,13 +42,15 @@ export function mountViewer(el, url, opts={}){
         };o.material=m;}
     });
     sc.add(root);
-    const box=new THREE.Box3().setFromObject(root),c=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3());
-    floor.position.set(c.x,box.min.y+0.002,c.z);
+    // posa del primo fotogramma (non quella di riposo) per inquadrare e mettere il pavimento a z=0 di Blender
+    mixer=new THREE.AnimationMixer(root);gl.animations.forEach(a=>{mixer.clipAction(a).play();dur=Math.max(dur,a.duration)});
+    mixer.setTime(0);root.updateMatrixWorld(true);
+    const box=new THREE.Box3().setFromObject(root,true),c=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3());
+    floor.position.set(c.x,0.001,c.z);api.minY=box.min.y;
     ctl.target.copy(c);const R=Math.max(sz.x,sz.y,sz.z)*0.5;c.y-=sz.y*0.04;ctl.target.copy(c);const vf=cam.fov*Math.PI/360;const hf=Math.atan(Math.tan(vf)*(cam.aspect||0.75));const d=R/Math.tan(Math.min(vf,hf))/1.0;
     const views={tre:[1.0,0.45,0.95],lato:[1.35,0.2,0],fronte:[0,0.25,1.35],alto:[0.35,1.35,0.35]};
     api.view=(n)=>{const v=views[n]||views.tre;cam.position.set(c.x+v[0]*d,c.y+v[1]*d,c.z+v[2]*d);ctl.update()};
     api.view(opts.view||'tre');
-    mixer=new THREE.AnimationMixer(root);gl.animations.forEach(a=>{mixer.clipAction(a).play();dur=Math.max(dur,a.duration)});
     return api;
   });
   const api={ready,
