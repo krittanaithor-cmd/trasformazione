@@ -1,0 +1,140 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trasformazione//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Allenamenti Krittanai
+X-WR-TIMEZONE:Europe/Rome
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Rome
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:kri-1@trasformazione
+DTSTAMP:20261227T150000Z
+DTSTART;TZID=Europe/Rome:20261228T041000
+DTEND;TZID=Europe/Rome:20261228T052000
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Upper A · Petto alto: Panca inclinata 30° manubri\, Croci ai ca
+ vi bassi\, Lat machine convergente e altri 6
+DESCRIPTION:Oggi ti aspettano:\n1. Panca inclinata 30° manubri · 6–10
+ \n2. Croci ai cavi bassi · 12–15\n3. Lat machine convergente · 8–1
+ 0\n4. Low Row · 8–12\n5. Alzate laterali manubri · 12–15\n6. Face 
+ pull alla corda · 15\n7. Push-down alla corda · 12–15\n8. French pre
+ ss alla corda sopra la testa · 12–15\n9. Curl al cavo · 10–12\n\nL
+ e serie della settimana e i pesi dell'ultima volta sono nell'app. A fine
+  seduta premi "Salva allenamento".
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Upper A · Petto alto: Panca inclinata 30° manubri\, Croci a
+ i cavi bassi\, Lat machine convergente e altri 6
+TRIGGER:-PT25M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Upper A · Petto alto: Panca inclinata 30° manubri\, Croci a
+ i cavi bassi\, Lat machine convergente e altri 6
+TRIGGER:-PT7H40M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kri-2@trasformazione
+DTSTAMP:20261227T150000Z
+DTSTART;TZID=Europe/Rome:20261229T041000
+DTEND;TZID=Europe/Rome:20261229T052000
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Lower A · Quadricipiti: Squat con bilanciere\, Pendulum Squat\, 
+ Leg extension e altri 5
+DESCRIPTION:Oggi ti aspettano:\n1. Squat con bilanciere · 6–8\n2. Pend
+ ulum Squat · 10–12\n3. Leg extension · 12–15\n4. Leg curl seduto 
+ · 10–12\n5. adduzione · 12–15 per gamba\n6. abduzione · 12–15 p
+ er gamba\n7. Polpacci al multipower su step · 12\n8. Total Core Crunch 
+ Machine · 12–15\n\nLe serie della settimana e i pesi dell'ultima volt
+ a sono nell'app. A fine seduta premi "Salva allenamento".
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lower A · Quadricipiti: Squat con bilanciere\, Pendulum Squa
+ t\, Leg extension e altri 5
+TRIGGER:-PT25M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lower A · Quadricipiti: Squat con bilanciere\, Pendulum Squa
+ t\, Leg extension e altri 5
+TRIGGER:-PT7H40M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kri-4@trasformazione
+DTSTAMP:20261227T150000Z
+DTSTART;TZID=Europe/Rome:20261231T041000
+DTEND;TZID=Europe/Rome:20261231T052000
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Upper B · Spalle larghe: Shoulder Press\, Trazioni\, Panca piana
+  manubri e altri 5
+DESCRIPTION:Oggi ti aspettano:\n1. Shoulder Press · 6–10\n2. Trazioni 
+ · 6–10\n3. Panca piana manubri · 8–10\n4. Pectoral machine · 12
+ –15\n5. Pulley a un braccio · 10–12 per braccio\n6. Alzate laterali
+  al cavo dietro il corpo · 12–15\n7. Face pull alla corda · 15\n8. C
+ url al cavo · 10–12\n\nLe serie della settimana e i pesi dell'ultima 
+ volta sono nell'app. A fine seduta premi "Salva allenamento".
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Upper B · Spalle larghe: Shoulder Press\, Trazioni\, Panca p
+ iana manubri e altri 5
+TRIGGER:-PT25M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Upper B · Spalle larghe: Shoulder Press\, Trazioni\, Panca p
+ iana manubri e altri 5
+TRIGGER:-PT7H40M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kri-5@trasformazione
+DTSTAMP:20261227T150000Z
+DTSTART;TZID=Europe/Rome:20270101T041000
+DTEND;TZID=Europe/Rome:20270101T052000
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Lower B · Femorali e glutei: Stacco rumeno con bilanciere\, Pend
+ ulum Squat\, Leg curl sdraiato e altri 5
+DESCRIPTION:Oggi ti aspettano:\n1. Stacco rumeno con bilanciere · 6–8\
+ n2. Pendulum Squat · 12\n3. Leg curl sdraiato · 8–10\n4. Hip thrust 
+ con bilanciere · 8–10\n5. Polpacci alla pressa · 15–20\n6. Crunch 
+ al cavo in ginocchio · 12–15\n7. Dead bug · 10 per lato\n8. Crunch i
+ nverso · max\n\nLe serie della settimana e i pesi dell'ultima volta son
+ o nell'app. A fine seduta premi "Salva allenamento".
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lower B · Femorali e glutei: Stacco rumeno con bilanciere\, 
+ Pendulum Squat\, Leg curl sdraiato e altri 5
+TRIGGER:-PT25M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lower B · Femorali e glutei: Stacco rumeno con bilanciere\, 
+ Pendulum Squat\, Leg curl sdraiato e altri 5
+TRIGGER:-PT7H40M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

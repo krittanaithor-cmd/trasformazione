@@ -825,8 +825,8 @@ const PROFILES = {
   info:'33 anni · 1,73 m · 76 kg · 17 anni di palestra, ex MMA classe C · riparte dopo 5 mesi di stop · si allena alle 4:10 · dorme 4–5 h',
   focus:['Petto alto: oggi è la zona più piatta → apre ogni seduta Upper A','Deltoidi laterali e posteriori (spalle "a palla", anche da dietro): alzate in superserie con il face pull','Quadricipiti con più separazione e vasto mediale: talloni rialzati, pendulum e leg extension','Vita più stretta: addome leggero e controllato, niente carichi pesanti','Dorsali larghi in basso per allargare la V','Glutei e femorali: oggi sono il punto più debole visto da dietro'],
   phases:[
-   {id:'f1',t:'Fase 1 · Ripartenza',w:'Settimane 1–2',d:'17 anni di palestra: la tecnica c\'è. Due settimane a RIR 2 per far riabituare tendini e articolazioni dopo 5 mesi fermo, poi si spinge.'},
-   {id:'f2',t:'Fase 2 · Costruzione',w:'Settimane 3–10',d:'RIR 0–1 sugli isolamenti, RIR 1–2 su squat, rumeno e pendulum (dormi poco: lì il cedimento costa troppo). Rientrano le tecniche che usavi con il PT (rest-pause, stripping, 10-10-10) solo sull\'ultima serie degli esercizi di isolamento.'},
+   {id:'f1',t:'Fase 1 · Ripartenza',w:'Settimane 1–2',d:'17 anni di palestra: la tecnica c\'è. Prima settimana a 2 serie per esercizio, seconda a 3, sempre con 2 ripetizioni di margine (RIR 2): tendini e articolazioni si riabituano dopo 5 mesi fermo, poi si spinge.'},
+   {id:'f2',t:'Fase 2 · Costruzione',w:'Settimane 3–10',d:'RIR 0–1 sugli isolamenti, RIR 1–2 su squat, rumeno e pendulum (dormi poco: lì il cedimento costa troppo). Alzate laterali a 4 serie. Rientrano le tecniche che usavi con il PT (rest-pause, stripping, 10-10-10) solo sull\'ultima serie degli esercizi di isolamento.'},
    {id:'f3',t:'Fase 3 · Intensificazione',w:'Settimane 11–14',d:'Più carico sui fondamentali (5×5 / 4×5), poi 1 settimana di scarico (−40% serie).'}],
   plan:[
    {d:1,name:'Upper A · Petto alto',sub:'Petto alto · Dorsali · Spalle',ex:[
@@ -2381,6 +2381,12 @@ const DAYN=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
 const DAYL=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
 let S={prof:store.get('prof','kri'),view:'oggi',day:null,phase:null};
 const P=()=>PROFILES[S.prof];
+// serie che cambiano con la settimana del blocco (s0 = serie base della scheda)
+function weekSets(prof,id,s0,w){const last=blockLen(PROFILES[prof]);if(unitOf(id)==='cardio'||isNaN(s0))return s0;
+ if(w===last)return Math.max(1,Math.round(s0*.6));
+ if(prof==='kri'){if(w===1)return Math.min(s0,2);if(w>=3&&(id==='alzate_lat'||id==='alzate_lat_cavo'))return s0+1}
+ return s0}
+function applyWeek(){for(const pr of Object.keys(PROFILES)){const w=weekNo(pr);for(const d of PROFILES[pr].plan)for(const e of d.ex){if(e.s0===undefined)e.s0=e.s;e.s=weekSets(pr,e.id,e.s0,w)}}}
 const phaseIdx=()=>{const ph=store.get('phase_'+S.prof,null);if(ph!=null)return ph;try{return autoPhase(P(),weekNo(S.prof))}catch(e){return 0}};
 
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -2402,7 +2408,7 @@ function spark(vals,w=260,hgt=60){if(vals.length<2)return '';const mn=Math.min(.
 
 // ---------- Sync database (solo per chi ha fatto l'accesso a Claude) ----------
 let DB=null,SYNC='local';const PEND={};
-function pushLater(path,body){clearTimeout(PEND[path]);PEND[path]=setTimeout(()=>pushNow(path,body()),1200)}
+function pushLater(path,body){ghLater();clearTimeout(PEND[path]);PEND[path]=setTimeout(()=>pushNow(path,body()),1200)}
 async function pushNow(path,body){if(!DB)return;try{SYNC='saving';syncBadge();await DB.doc(path).set(body);SYNC='cloud'}catch(e){if(e&&e.code==='invalid_argument'){DB=null;SYNC='local'}else SYNC='error'}syncBadge()}
 function mergeEntries(loc,rem){const m={};for(const e of [...(loc||[]),...(rem||[])]){const o=m[e.date];if(!o||(e.u||0)>(o.u||0))m[e.date]=e}return Object.values(m).sort((a,b)=>a.date<b.date?-1:1)}
 function saveLog(prof,id,log){store.set(`log_${prof}_${id}`,log);pushLater(`logs/${prof}__${id}`,()=>({prof,ex:id,entries:store.get(`log_${prof}_${id}`,[]),u:Date.now()}))}
@@ -2418,6 +2424,35 @@ async function initDB(){
   for(const pr of Object.keys(PROFILES))for(const id of Object.keys(LIB)){const l=store.get(`log_${pr}_${id}`,[]);if(l.length&&!snap.docs.some(d=>d.id===`${pr}__${id}`))saveLog(pr,id,l)}
   SYNC='cloud';syncBadge();if(S.view!=='day')render()}catch(e){SYNC=DB?'error':'local';syncBadge()}}
 function syncBadge(){const b=document.getElementById('sync');if(!b)return;const m={local:['📱','Salvato su questo telefono'],cloud:['☁︎','Salvato nel cloud'],saving:['⟳','Sincronizzo…'],error:['⚠︎','Cloud non raggiungibile: salvato sul telefono']}[SYNC];b.textContent=m[0];b.title=m[1];b.dataset.s=SYNC}
+
+
+// ---------- Archivio condiviso: repository privato GitHub (chiave inserita a mano su ogni telefono) ----------
+const GHR='krittanaithor-cmd/trasformazione-dati';let GH_T=null,GH_B=false,GH_IMP=false,GH_AGAIN=false;
+const ghTok=()=>store.get('ghkey',null);
+const b64e=t=>{const u=new TextEncoder().encode(t);let o='';for(let i=0;i<u.length;i+=8192)o+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(o)};
+const b64d=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+function gh(path,opt={},tok){return fetch('https://api.github.com/repos/'+GHR+path,{cache:'no-store',...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+(tok||ghTok())}})}
+const ghBody=pr=>{const o=JSON.parse(exportData(pr).replace('DATI-TRASFORMAZIONE ',''));delete o.at;return o};
+const ghEmpty=o=>!Object.keys(o.logs).length&&!(o.body||[]).length&&!(o.sess||[]).length;
+function ghLater(ms=8000){if(GH_IMP||!ghTok())return;clearTimeout(GH_T);GH_T=setTimeout(ghSync,ms)}
+async function ghOne(pr,again){let sha,rem=null;const g=await gh('/contents/'+pr+'.json');
+ if(g.status===200){const j=await g.json();sha=j.sha;rem=JSON.parse(b64d(j.content))}else if(g.status!==404)throw new Error('lettura '+g.status);
+ const before=JSON.stringify(ghBody(pr));if(rem){GH_IMP=true;try{importData(JSON.stringify(rem))}finally{GH_IMP=false}}
+ const o=ghBody(pr),now=JSON.stringify(o),changed=now!==before;if(ghEmpty(o)||(rem&&JSON.stringify(rem)===now))return changed;
+ const u=await gh('/contents/'+pr+'.json',{method:'PUT',body:JSON.stringify({message:PROFILES[pr].name+' '+today(),content:b64e(now),...(sha?{sha}:{})})});
+ if((u.status===409||u.status===422)&&!again)return (await ghOne(pr,true))||changed;if(!u.ok)throw new Error('scrittura '+u.status);return changed}
+async function ghSync(){if(!ghTok())return;if(GH_B){GH_AGAIN=true;return}GH_B=true;let ch=false;try{for(const pr of Object.keys(PROFILES))ch=(await ghOne(pr))||ch;store.set('gh_last',{t:Date.now()})}
+ catch(e){store.set('gh_last',{...(store.get('gh_last',{})||{}),err:String(e.message||e)})}
+ GH_B=false;if(ch&&S.view!=='day'&&!$('#sheet').classList.contains('open')&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))render();else ghStat();if(GH_AGAIN){GH_AGAIN=false;ghLater()}}
+function ghText(){const l=store.get('gh_last',{})||{};if(!ghTok())return 'Non ancora collegato su questo telefono.';const w=l.t?new Date(l.t):null;const d=w?`${w.getDate()}/${w.getMonth()+1} alle ${w.getHours()}:${String(w.getMinutes()).padStart(2,'0')}`:'mai';
+ return l.err?`Ultimo invio riuscito: ${d}. Ora non riesce (${l.err}): i dati restano salvati qui e riprovo da solo.`:`Collegato. Ultimo invio: ${d}.`}
+function ghStat(){const e=$('#ghstat');if(e)e.textContent=ghText()}
+async function ghConnect(k){k=k.trim();const m=$('#ghstat');if(!k)return;m.textContent='Controllo la chiave…';try{const q=await gh('',{},k);if(!q.ok){m.textContent=q.status===401?'Chiave non valida o scaduta.':'Archivio non trovato: controlla che esista e che la chiave sia per trasformazione-dati.';return}
+  if(!(await q.json()).private){m.textContent='Fermo tutto: quell\'archivio è pubblico. Rendilo privato e riprova.';return}
+  store.set('ghkey',k);store.set('gh_last',{});await ghSync();if(S.view==='progressi')render()}catch(e){m.textContent='Nessuna connessione, riprova.'}}
+function ghHtml(){return `<div class="card"><div class="kick">Archivio condiviso</div><p class="small">Invia da solo gli allenamenti di Krittanai e Federica a un archivio privato, così Claude può leggerli e aggiornare le schede.</p><p class="small muted" id="ghstat">${ghText()}</p>${ghTok()?'<div class="row2"><button class="cta sm" data-ghnow>Invia adesso</button><button class="lnk" data-ghoff>Scollega</button></div>':'<div class="inrow"><input id="ghk" type="password" autocomplete="off" placeholder="Incolla la chiave"><button class="cta sm" data-ghgo>Collega</button></div>'}</div>
+ <div class="card"><div class="kick">Promemoria allenamento</div><p class="small">Aggiunge al Calendario dell'iPhone le sedute di ${P().name}, con avviso ed esercizi. Si aggiorna da solo quando cambia la scheda.</p><a class="cta sm" style="display:inline-block;text-decoration:none" href="webcal://krittanaithor-cmd.github.io/trasformazione/cal/${S.prof}.ics">Aggiungi al Calendario</a></div>`}
+addEventListener('online',()=>ghLater(1000));document.addEventListener('visibilitychange',()=>{if(ghTok())document.hidden?(clearTimeout(GH_T),ghSync()):ghLater(1500)});
 
 // ---------- Esporta / importa ----------
 const PKEYS=['body','sess','weeks','months','blocks','start','phase'];
@@ -2519,6 +2554,7 @@ function setWallpaper(on){
 }
 document.addEventListener('touchend',()=>{if(WP&&!window._motionAsked){window._motionAsked=1;WP.askMotion()}},{once:false,passive:true});
 function render(){
+ applyWeek();
  const m=$('#main');
  let h='';
  if(S.view==='oggi')h=vOggi(); if(S.view==='scheda')h=vScheda(); if(S.view==='cibo')h=vCibo(); if(S.view==='attrezzi')h=vAttrezzi(); if(S.view==='progressi')h=vProg();
@@ -2814,6 +2850,7 @@ function vProg(){
  <div class="kick pad">Esercizi · dalla partenza a oggi</div>
  ${rows.length?rows.map(({id,tr})=>`<div class="card prow"><div class="pl"><h4>${LIB[id].n}</h4><p class="small muted">${tr.f.kg} → <b class="w">${tr.l.kg} kg</b> · ${tr.h.length} sedute · stesso carico da ${tr.wk} sett.</p></div><div class="pct ${tr.pct>0?'up':tr.pct<0?'down':''}">${tr.pct>0?'+':''}${tr.pct}%</div>${spark(tr.h.map(x=>topSet(x).kg),300,46)}</div>`).join(''):'<div class="card"><p class="muted">Quando registri le serie, qui vedi ogni esercizio dalla partenza a oggi.</p></div>'}
  <div class="card"><div class="kick">Storico misure</div>${l.length?`<table class="tb">${[...l].reverse().slice(0,20).map(x=>`<tr><td>${ddmm(x.d)}</td><td>${x.w!=null?x.w+' kg':'–'}</td><td>${x.v!=null?x.v+' cm':'–'}</td><td style="text-align:right"><button class="del" data-delw="${x.d}" aria-label="Elimina">✕</button></td></tr>`).join('')}</table>`:'<p class="muted">Ancora nessuna misurazione.</p>'}</div>
+ ${ghHtml()}
  <div class="card warm"><div class="kick">I tuoi dati</div>
   <p class="small">Ogni serie si salva da sola su questo telefono, in due copie, con una copia al giorno per 14 giorni. Se perdi o cambi telefono serve il backup: salvalo in File o mandalo su WhatsApp.</p>
   <p class="small muted">Ultimo backup di ${p.name}: ${store.get('bk_'+S.prof,null)?ddmm(store.get('bk_'+S.prof)):'mai fatto'} · <span id="offl">video e 3D offline: controllo…</span></p>
@@ -2832,7 +2869,7 @@ function drawChart(){const all=store.get('body_'+S.prof,[]);const c=$('#chart');
 function offlineStatus(){const o=$('#offl');if(!o)return;const c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(!c){o.textContent='video e 3D offline: non attivo';return}const ch=new MessageChannel();ch.port1.onmessage=e=>{const x=$('#offl');if(x)x.textContent=e.data.have>=e.data.tot?'video e 3D pronti anche senza rete':`video e 3D offline: ${e.data.have} di ${e.data.tot}`};c.postMessage('status',[ch.port2])}
 
 // ---------- Eventi ----------
-function renderDay(){S.view='day';setWallpaper(false);$('#top').innerHTML=header('day');$('#main').innerHTML=vDay(S.day);$('#bot').innerHTML=nav();mount($('#main'));syncBadge()}
+function renderDay(){applyWeek();S.view='day';setWallpaper(false);$('#top').innerHTML=header('day');$('#main').innerHTML=vDay(S.day);$('#bot').innerHTML=nav();mount($('#main'));syncBadge()}
 document.addEventListener('click',ev=>{flushNote();
  const t=ev.target.closest('button,[data-open-day],[data-ex],[data-view],[data-mdclose]');if(!t)return;
  if(t.hasAttribute('data-finish')){closeEx();setTimeout(()=>{const n=$('#sessnote');n&&n.scrollIntoView({behavior:'smooth',block:'center'})},450);return}
@@ -2867,6 +2904,9 @@ document.addEventListener('click',ev=>{flushNote();
  if(t.hasAttribute('data-3d')){store.set('use3d',!store.get('use3d',true));const sc=$('#sheet').scrollTop;drawEx();$('#sheet').scrollTop=sc;return}
  if(t.dataset.tag!==undefined){saveNote('tag',t.dataset.tag);t.classList.toggle('on');return}
  if(t.dataset.rpe!==undefined){const l=store.get('sess_'+S.prof,[]);let s=l.find(x=>x.date===today());if(!s){s={date:today(),day:S.day};l.push(s)}s.rpe=+t.dataset.rpe;if(S.day!=null)s.day=S.day;s.u=Date.now();saveSess(S.prof,l);flashSaved();document.querySelectorAll('.rpe button').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(t.hasAttribute('data-ghgo')){ghConnect($('#ghk').value);return}
+ if(t.hasAttribute('data-ghnow')){$('#ghstat').textContent='Invio…';ghSync();return}
+ if(t.hasAttribute('data-ghoff')){store.set('ghkey',null);render();return}
  if(t.hasAttribute('data-export')){const txt=exportData(S.prof);const box=$('#exportbox');box.value=txt;box.classList.remove('hidden');box.select();
   (navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{t.textContent='Copiato ✓ ora incollalo su WhatsApp'},()=>{t.textContent='Seleziona il testo qui sotto e copialo'}))||(t.textContent='Seleziona il testo qui sotto e copialo');return}
  if(t.hasAttribute('data-import')){doImport($('#importbox').value);return}
@@ -2906,6 +2946,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return leav
  document.addEventListener('focusout',()=>setTimeout(()=>{if(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;fix();if(H()<maxH-20)remeasure()},450));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{fix();if(H()<maxH-20||H()<screen.height-120)remeasure()},250)});
  addEventListener('pageshow',()=>setTimeout(remeasure,300));setTimeout(fix,500);setTimeout(()=>{if(H()<screen.height-120)remeasure()},900);setTimeout(fix,1500)})();
-S.dayStamp=today();render();requestAnimationFrame(animLoop);initDB();resumeTimer();initStorage().then(()=>setTimeout(checkRollover,500));
+S.dayStamp=today();render();requestAnimationFrame(animLoop);initDB();resumeTimer();initStorage().then(()=>{setTimeout(checkRollover,500);ghLater(2500)});
 </script>
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js');navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active&&r.active.postMessage('fill'),4000));navigator.serviceWorker.addEventListener('controllerchange',()=>setTimeout(()=>navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage('fill'),4000))}</script></body></html>
