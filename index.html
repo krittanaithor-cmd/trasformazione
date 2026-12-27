@@ -2463,6 +2463,10 @@ async function ghSync(){if(!ghTok())return;if(GH_B){GH_AGAIN=true;return}GH_B=tr
 function ghText(){const l=store.get('gh_last',{})||{};if(!ghTok())return 'Non ancora collegato su questo telefono.';const w=l.t?new Date(l.t):null;const d=w?`${w.getDate()}/${w.getMonth()+1} alle ${w.getHours()}:${String(w.getMinutes()).padStart(2,'0')}`:'mai';
  return l.err?`Ultimo invio riuscito: ${d}. Ora non riesce (${l.err}): i dati restano salvati qui e riprovo da solo.`:`Collegato. Ultimo invio: ${d}.`}
 function ghStat(){const e=$('#ghstat');if(e)e.textContent=ghText()}
+// invio immediato alla chiusura dell'allenamento, con conferma nel messaggio
+async function ghSave(){const show=x=>{const e=$('#ghsave');if(e)e.textContent=x};if(!ghTok()){show('Salvato solo su questo telefono: collega l\'archivio in Progressi.');return}
+ clearTimeout(GH_T);show('Invio a Claude…');const t0=Date.now();for(let i=0;i<40&&GH_B;i++)await new Promise(q=>setTimeout(q,250));await ghSync();clearTimeout(GH_T);
+ const l=store.get('gh_last',{})||{};if(l.err||(l.t||0)<t0){show('Salvato sul telefono. Ora non riesco a inviarlo: riprovo da solo.');ghLater(15000)}else show('Inviato a Claude ✓')}
 async function ghConnect(k){k=k.trim();const m=$('#ghstat');if(!k)return;m.textContent='Controllo la chiave…';try{const q=await gh('',{},k);if(!q.ok){m.textContent=q.status===401?'Chiave non valida o scaduta.':'Archivio non trovato: controlla che esista e che la chiave sia per trasformazione-dati.';return}
   if(!(await q.json()).private){m.textContent='Fermo tutto: quell\'archivio è pubblico. Rendilo privato e riprova.';return}
   store.set('ghkey',k);store.set('gh_last',{});await ghSync();if(S.view==='progressi')render()}catch(e){m.textContent='Nessuna connessione, riprova.'}}
@@ -2723,8 +2727,8 @@ function saveWorkout(dn,force){const p=P();const t=today();const k=sessSummary(S
  s.saved=true;s.day=dn;s.sets=k.sets;s.vol=k.vol;s.u=Date.now();delete s.auto;saveSess(S.prof,l);mirrorNow();
  if(!startOf(S.prof))store.set('start_'+S.prof,t);
  const mon=mondayOf(t);const wk=weekSummary(S.prof,mon);
- if(wk.n>=p.days.length&&closeWeek(S.prof,mon))return;
- modal(`<div class="md-ic">💪</div><h2>Allenamento salvato</h2><p class="muted">${k.ex} esercizi · ${k.sets} serie · ${(k.vol/1000).toFixed(1)} tonnellate${durMin(s)?` · ${durMin(s)} minuti`:''}. Questa settimana: ${wk.n} di ${p.days.length}.</p><p class="small muted" style="margin-top:8px">Mangia bene e dormi: è lì che si cresce.</p>`)}
+ if(wk.n>=p.days.length&&closeWeek(S.prof,mon)){const m=$('#modal .md .cta');if(m)m.insertAdjacentHTML('beforebegin','<p class="small" id="ghsave" style="margin-top:10px"></p>');ghSave();return}
+ modal(`<div class="md-ic">💪</div><h2>Allenamento salvato</h2><p class="muted">${k.ex} esercizi · ${k.sets} serie · ${(k.vol/1000).toFixed(1)} tonnellate${durMin(s)?` · ${durMin(s)} minuti`:''}. Questa settimana: ${wk.n} di ${p.days.length}.</p><p class="small muted" style="margin-top:8px">Mangia bene e dormi: è lì che si cresce.</p><p class="small" id="ghsave" style="margin-top:10px"></p>`);ghSave()}
 // giorno del piano a cui appartiene una seduta: quello indicato, altrimenti il più simile per esercizi
 function guessDay(prof,date){const ids=new Set(dayEntries(prof,date).map(e=>e.id));let best=null,b=0;for(const d of PROFILES[prof].plan){const c=d.ex.filter(e=>ids.has(e.id)).length;if(c>b){b=c;best=d}}return best}
 // sedute dei giorni scorsi con serie registrate ma mai salvate: si salvano da sole (almeno un terzo delle serie previste)
