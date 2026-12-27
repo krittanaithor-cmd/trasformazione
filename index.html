@@ -338,7 +338,14 @@ body{min-height:100vh;min-height:100lvh;min-height:var(--fullh,100lvh)}
 .dinner{padding:10px 0;border-bottom:.5px solid var(--ln)}.dinner:last-child{border:0}.dinner h4 small{font-weight:500;color:var(--mu);font-size:13px}.dinner p{margin:3px 0 0;font-size:14px}
 .row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.lnk{padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.1);font-size:14px;font-weight:600}
 .del{padding:6px 12px;color:var(--mu);font-size:16px}
-#stwarn{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:96;padding:12px 16px;border-radius:18px;background:#8c2f45;color:#fff;font-size:14px}</style></head>
+#stwarn{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:96;padding:12px 16px;border-radius:18px;background:#8c2f45;color:#fff;font-size:14px}
+.pelvi ol{margin:10px 0 8px;padding-left:20px;font-size:15px;line-height:1.4}.pelvi li{margin:5px 0}.pelvi .cta{margin-top:12px}
+.ask{margin-top:14px}.ask .r{width:100%;background:none;border:0;color:#fff;text-align:left;font:inherit}
+.ask .gn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-weight:700;flex:none}
+.ask b{display:block;font-size:16px}.ask small{color:var(--mu);font-size:13px}.ask i{font-style:normal;font-size:11.5px;color:#cfe7ee;background:rgba(81,128,143,.35);padding:4px 9px;border-radius:99px;flex:none}
+.ask2{display:flex;gap:10px}.ask2 .cta{flex:1}
+.gr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}.gr small{display:block;color:var(--mu);font-size:13px}.gr .pct{font-size:18px}
+</style></head>
 <body>
 <div id="wp"></div><div id="top"></div><main id="main"></main><div id="bot"></div>
 <div id="sheet"></div><div id="timer"></div>
@@ -869,9 +876,9 @@ const PROFILES = {
   ]},
 
  lei:{name:'Federica',emoji:'F',days:[1,2,4,5],
-  goal:'67 → 55–58 kg · pancia piatta e glutei compatti (riferimento @marti.cops)',
-  info:'32 anni · 1,65 m · 67 kg · livello intermedio · lavoro in ufficio · si allena a casa 18:00–19:00',
-  focus:['Pancia piatta: deficit calorico + passi + core (non esistono esercizi che bruciano la pancia in un punto preciso)','Glutei compatti e alti: lavoro su gluteo medio e parte alta (abduzioni, kickback in diagonale, hip thrust con elastico)','Femorali e interno coscia tonici','Schiena definita: fa sembrare la vita più stretta'],
+  goal:'Forte, tonica e piena di energia · glutei compatti (riferimento @marti.cops)',
+  info:'Livello intermedio · si allena a casa · sceglie lei il giorno',
+  focus:['Core forte: addome, respirazione e pavimento pelvico, più i passi ogni giorno','Glutei compatti e alti: lavoro su gluteo medio e parte alta (abduzioni, kickback in diagonale, hip thrust con elastico)','Femorali e interno coscia tonici','Schiena definita: fa sembrare la vita più stretta'],
   phases:[
    {id:'f1',t:'Fase 1 · Riattivazione',w:'Settimane 1–2',d:'È già di livello intermedio: 2 settimane per trovare i carichi giusti con questi attrezzi. Chiudi ogni serie con 2 ripetizioni ancora in canna.'},
    {id:'f2',t:'Fase 2 · Spinta',w:'Settimane 3–8',d:'RIR 0–1 sull\'ultima serie. Tecniche attive: rest-pause sull\'hip thrust, discese lente di 3" sui monopodalici, superserie glutei + abduzioni. Cardio fino a 30\'.'},
@@ -928,23 +935,23 @@ const NUTRI = {
    {h:'20:00',n:'Cena in 10 minuti',f:'90 g di riso (a crudo, già cotto) + 200 g di pollo + 200 g di verdure + 15 ml di olio',k:718,alt:'Vedi le cene veloci qui sotto'}],
   supp:['Creatina Bulk: 1 dose e mezza al giorno (circa 4,5 g di creatina), anche a riposo. È aromatizzata: segui il misurino in etichetta.','Omega 3 Prozis: 2 capsule a pranzo. Se sanno forte di rancido, buttale.','Vitamina D3 Prozis: 1.000 UI a pranzo (1 capsula, controlla l\'etichetta). Dose più alta solo dopo l\'esame del sangue.','Farina di riso Prozis: 30 g prima di allenarti, al posto della banana (non in aggiunta).','Espresso: martedì e venerdì prima delle gambe. Hai dormito meno di 4 ore? Togli serie, non aggiungere caffè.','Da comprare: proteine isolate, 55 g al giorno (30 prima di allenarti + 25 nel barattolo). Una busta da 907 g dura circa 16 giorni.','In pausa: ashwagandha, da riparlarne con il medico dopo gli esami del sangue. Big Shot e Multi PRZ scaduti: fuori dal piano.','Non servono: multivitaminico, vitamina C 1000, enzimi digestivi, EAA, BCAA.','Se prendi farmaci o hai esami del sangue in programma, dillo prima al medico.'],
   sleep:'Con 4–5 ore di sonno il recupero è il vero limite, più dell\'allenamento. Se puoi, riposa 20–30 minuti dopo il lavoro (13:30–14:30): è il miglior "integratore" che hai.'},
- lei:{kcal:1600,p:130,c:170,f:42,
-  why:'Fabbisogno stimato ~1.900 kcal, meno ~300. Obiettivo: −0,3/−0,5 kg a settimana senza perdere muscolo. Proteine alte per restare tonica.',
-  rules:['Passi: almeno 7.000–8.000 al giorno. Il tapis roulant aiuta.','Misura la vita 1 volta a settimana, al mattino: per "tonica" conta più della bilancia.','Se vita e peso sono fermi per 3 settimane → +2.000 passi al giorno, oppure −100 kcal (20 g di riso).','Se sei sempre stanca o affamata, aggiungi 100–150 kcal: scendere piano va bene.','Acqua: 2–2,5 L.','1 pasto libero a settimana.'],
+ lei:{kcal:1900,p:135,c:205,f:60,
+  why:'Mantenimento stimato: ~1.900 kcal. Si mangia abbastanza per allenarsi bene, recuperare e avere energia. Niente taglio delle calorie.',
+  rules:['Passi: almeno 7.000–8.000 al giorno. Il tapis roulant aiuta.','Guarda i progressi negli esercizi e l\'energia, non la bilancia. Il peso può restare fermo: va bene così.','Se il peso scende per 2 settimane di fila, o sei sempre stanca o affamata, aggiungi 150 kcal (circa 40 g di riso o pane in più).','Acqua: 2–2,5 L.','1 pasto libero a settimana.'],
   meals:[
-   {h:'07:30',n:'Colazione',f:'170 g di yogurt greco 0% + 30 g di avena + 100 g di frutta (anche frutti di bosco surgelati) + 10 g di noci',k:325,alt:'Oppure 2 uova + 2 albumi + 40 g di pane integrale'},
-   {h:'10:30',n:'Spuntino in ufficio',f:'1 frutto (150 g) + 10 g di mandorle',k:135},
-   {h:'13:00',n:'Pranzo dal contenitore',f:'60 g di riso (a crudo) + 150 g di pollo + 200 g di verdure + 10 ml di olio',k:514},
+   {h:'07:30',n:'Colazione',f:'170 g di yogurt greco 0% + 50 g di avena + 100 g di frutta (anche frutti di bosco surgelati) + 20 g di noci',k:465,alt:'Oppure 2 uova + 2 albumi + 80 g di pane integrale + 1 frutto'},
+   {h:'10:30',n:'Spuntino in ufficio',f:'1 frutto (150 g) + 20 g di mandorle',k:195},
+   {h:'13:00',n:'Pranzo dal contenitore',f:'80 g di riso (a crudo) + 150 g di pollo + 200 g di verdure + 10 ml di olio',k:584},
    {h:'17:00',n:'Prima di allenarti',f:'150 g di yogurt greco 0% + 1 frutto (150 g)',k:160},
    {h:'19:30',n:'Cena in 10 minuti',f:'180 g di pollo + 200 g di patate + 200 g di verdure + 10 ml di olio',k:491,alt:'Vedi le cene veloci qui sotto'}],
-  supp:['Proteine in polvere solo se non arrivi alle proteine con il cibo.','Creatina 3–5 g al giorno: utile anche per le donne (forza e tono), facoltativa.'],
+  supp:['Proteine in polvere solo se non arrivi alle proteine con il cibo.','Altri integratori: prima chiedi al medico o al farmacista.'],
   sleep:'Dormi 7–8 ore: meno sonno = più fame il giorno dopo.'}
 };
 // Cucina pratica: uguale per tutti e due
 const CUCINA={
  prep:['Domenica e mercoledì, circa un\'ora. Si cucina insieme per tutti e due.','Forno a 200°: due teglie di pollo con spezie, 25–40 minuti. È pronto quando dentro è bianco e i succhi sono chiari (74 °C al cuore).','Intanto: una pentola grande di riso, patate lesse o al microonde, verdure surgelate in padella o al vapore.','Riempi i contenitori. In frigo entro 1–2 ore dalla cottura. Quelli che mangi oltre il terzo giorno vanno in freezer.','Olio e sale a piatto pronto, così pesi giusto.','La sera, 2 minuti: prepara il barattolo per la mattina dopo.'],
  cene:[
-  {n:'Frittata, lenticchie e pane',t:'10 min',kri:'3 uova + 240 g di lenticchie in barattolo (sgocciolate) + 80 g di pane + verdure',lei:'2 uova + 120 g di lenticchie + 40 g di pane + verdure'},
+  {n:'Frittata, lenticchie e pane',t:'10 min',kri:'3 uova + 240 g di lenticchie in barattolo (sgocciolate) + 80 g di pane + verdure',lei:'2 uova + 120 g di lenticchie + 60 g di pane + verdure'},
   {n:'Merluzzo surgelato in padella',t:'12 min',kri:'250 g di merluzzo + riso già cotto (90 g a crudo) + verdure + olio',lei:'200 g di merluzzo + 200 g di patate + verdure + olio'},
   {n:'Riso e tonno',t:'3 min',kri:'160 g di tonno al naturale sgocciolato + riso già cotto (90 g a crudo) + verdure + olio',lei:'120 g di tonno + riso già cotto (50 g a crudo) + verdure + olio'}],
  fuori:['Dal supermercato: tonno in scatola o petto di pollo già cotto, pane, un frutto, yogurt greco o proteico da bere.','Al bar: panino con bresaola o pollo e verdure, senza salse. Acqua o Coca zero.','Al ristorante: carne o pesce alla griglia, contorno di verdure, una porzione di pane o riso. L\'olio lo metti tu.','Tieni sempre in borsa o in macchina: mandorle, gallette e una scatoletta di tonno.'],
@@ -952,7 +959,7 @@ const CUCINA={
  spesa:[
   ['Carne, pesce, uova',['Petto di pollo · 2,4 kg (confezioni grandi)','Cosce o fusi di pollo · 1,4 kg','Merluzzo surgelato · 900 g','Tonno al naturale · 280 g sgocciolato','Uova · 10']],
   ['Latte e yogurt',['Yogurt greco 0% · 3,3 kg (vasi da 1 kg)','Latte, anche senza lattosio · 2 L']],
-  ['Dispensa',['Riso · 2 kg','Avena · 700 g','Lenticchie in barattolo · 2','Pane integrale · 500 g','Gallette · 210 g','Burro di arachidi · 140 g','Marmellata · 140 g','Mandorle · 175 g','Noci · 70 g','Olio extravergine · 350 ml']],
+  ['Dispensa',['Riso · 2,2 kg','Avena · 840 g','Lenticchie in barattolo · 2','Pane integrale · 500 g','Gallette · 210 g','Burro di arachidi · 140 g','Marmellata · 140 g','Mandorle · 245 g','Noci · 140 g','Olio extravergine · 350 ml']],
   ['Verdura e frutta',['Verdure surgelate · 4 kg','Verdura fresca di stagione · 1,6 kg','Patate · 1,2 kg','Banane · 7','Frutta di stagione (no kiwi) · 3,8 kg']]],
 };
 
@@ -982,9 +989,9 @@ const PHYS = {
   you:'Analisi da 3 foto (fronte, lato, retro). Rifacciamo le foto ogni 4 settimane: stessa stanza, stessa luce, al mattino a digiuno.',
   plan:'Quindi: petto alto all\'inizio di ogni Upper A, deltoidi laterali e posteriori 3 volte a settimana, dorsali in allungamento (lat convergente, trazioni, pulley a un braccio) per allargare la V, hip thrust e stacco rumeno per glutei e femorali, quadricipiti con talloni rialzati, pendulum e leg extension. Si resta vicino al mantenimento (~2.700 kcal) finché la vita non scende: la memoria muscolare fa crescere anche così. Il surplus leggero arriva solo dopo.'},
  lei:{ref:'@marti.cops · Martina Coppolecchia, modella fitness (glutei alti, schiena allenata, vita stretta)',
-  read:['Struttura forte nella parte bassa: glutei già pieni, con buon volume. Non serve "costruirli": vanno resi più alti e compatti','Per i glutei alti servono gluteo medio e la parte superiore del grande gluteo (abduzioni, hip thrust con elastico, kickback in diagonale) più il calo di grasso su glutei e cosce','Vita già segnata. La pancia piatta arriva soprattutto con il deficit calorico e i passi','Spalle e parte alta della schiena più leggere rispetto alle gambe: svilupparle bilancia la figura e fa sembrare la vita ancora più stretta, come in @marti.cops'],
+  read:['Struttura forte nella parte bassa: glutei già pieni, con buon volume. Non serve "costruirli": vanno resi più alti e compatti','Per i glutei alti servono gluteo medio e la parte superiore del grande gluteo (abduzioni, hip thrust con elastico, kickback in diagonale)','Vita già segnata: core, respirazione e passi la tengono forte','Spalle e parte alta della schiena più leggere rispetto alle gambe: svilupparle bilancia la figura e fa sembrare la vita ancora più stretta, come in @marti.cops'],
   you:'Analisi da 2 foto (fronte e retro). Se le foto non sono recenti, mandane di nuove con la stessa luce: le usiamo come punto di partenza per confrontare i progressi.',
-  plan:'Quindi: hip thrust 2 volte a settimana con elastico sopra le ginocchia, abduzioni in ogni seduta di glutei, kickback in diagonale, e un giorno pieno di schiena e spalle. Core in 3 sedute su 4 e cardio in salita per il deficit.'}
+  plan:'Quindi: hip thrust 2 volte a settimana con elastico sopra le ginocchia, abduzioni in ogni seduta di glutei, kickback in diagonale, e un giorno pieno di schiena e spalle. Core in 3 sedute su 4, pavimento pelvico ogni giorno e camminata in salita per il fiato.'}
 };
 </script>
 <script>// ===== Manichino 3D (modello umano riggato + animazione da codice) =====
@@ -2400,11 +2407,16 @@ function topSet(en){let best=null;for(const s of (en.sets||[])){if(s&&s.kg!=null
 const e1rm=s=>s?Math.round(s.kg*(1+Math.min(s.r,15)/30)*10)/10:0;
 // ripartenza da zero: da questa data partono settimane e progressi; gli allenamenti di prima restano nel diario
 const ZERO={kri:'2026-12-28'};
-function hist(prof,id){return store.get(`log_${prof}_${id}`,[]).filter(e=>e.date>=(ZERO[prof]||'')&&(e.sets||[]).some(s=>s&&s.kg!=null&&s.r)).sort((a,b)=>a.date<b.date?-1:1)}
+const noKg=id=>id==='abduzioni_elastico'||/extra/.test(unitOf(id));
+function hist(prof,id){const nk=noKg(id);return store.get(`log_${prof}_${id}`,[]).filter(e=>e.date>=(ZERO[prof]||'')).map(e=>nk?{...e,sets:(e.sets||[]).map(z=>z&&z.r&&z.kg==null?{...z,kg:0}:z)}:e).filter(e=>(e.sets||[]).some(z=>z&&z.kg!=null&&z.r)).sort((a,b)=>a.date<b.date?-1:1)}
+// crescita in %: stesso carico = contano le ripetizioni, carico diverso = massimale stimato
+const gain=(a,b)=>{const x=a.kg===b.kg?a.r:e1rm(a),y=a.kg===b.kg?b.r:e1rm(b);return x?Math.round((y-x)/x*100):0};
+const repU=id=>id==='plank'?'sec':'rip';
+const setTxt=(id,z)=>z.kg?`${z.kg} kg × ${z.r}`:`${z.r} ${repU(id)}`;
 function trend(prof,id){const h=hist(prof,id);if(!h.length)return null;const f=topSet(h[0]),l=topSet(h[h.length-1]);
  let same=0;const lk=l.kg;let firstSame=h[h.length-1].date;for(let i=h.length-1;i>=0;i--){const t=topSet(h[i]);if(t&&t.kg===lk){firstSame=h[i].date}else break}
  const wk=Math.floor((new Date(today())-new Date(firstSame))/6048e5);
- const pct=f.kg?Math.round((l.kg-f.kg)/f.kg*100):0;return {h,f,l,pct,wk,e1f:e1rm(f),e1l:e1rm(l)}}
+ const pct=gain(f,l);return {h,f,l,pct,wk,e1f:e1rm(f),e1l:e1rm(l)}}
 function spark(vals,w=260,hgt=60){if(vals.length<2)return '';const mn=Math.min(...vals),mx=Math.max(...vals),r=(mx-mn)||1;const X=i=>6+i*((w-12)/(vals.length-1)),Y=v=>hgt-6-(v-mn)/r*(hgt-16);
  return `<svg class="spark" viewBox="0 0 ${w} ${hgt}"><polyline points="${vals.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>${vals.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="2.6"/>`).join('')}</svg>`}
 
@@ -2457,7 +2469,7 @@ function ghHtml(){return `<div class="card"><div class="kick">Archivio condiviso
 addEventListener('online',()=>ghLater(1000));document.addEventListener('visibilitychange',()=>{if(ghTok())document.hidden?(clearTimeout(GH_T),ghSync()):ghLater(1500)});
 
 // ---------- Esporta / importa ----------
-const PKEYS=['body','sess','weeks','months','blocks','start','phase'];
+const PKEYS=['body','sess','weeks','months','blocks','start','phase','pelvi'];
 function exportData(prof){const logs={};for(const id of Object.keys(LIB)){const l=store.get(`log_${prof}_${id}`,[]);if(l.length)logs[id]=l}
  const o={v:2,prof,at:today(),logs};for(const k of PKEYS)o[k]=store.get(k+'_'+prof,null);return 'DATI-TRASFORMAZIONE '+JSON.stringify(o)}
 const okDate=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d);
@@ -2468,7 +2480,7 @@ function importData(txt){const j=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastI
  let n=0;const dates=new Set();for(const [id,l] of Object.entries(j.logs||{})){if(!Object.keys(LIB).includes(id))continue;const c=cleanLog(l);saveLog(pr,id,mergeEntries(store.get(`log_${pr}_${id}`,[]),c));c.forEach(e=>dates.add(e.date))}n=dates.size;
  if(j.body)saveBody(pr,mergeBy('d',store.get('body_'+pr,[]),j.body).map(e=>({d:e.d,w:num(e.w,20,400)??null,v:num(e.v,20,300)??null,u:+e.u||0})));
  if(j.sess)saveSess(pr,mergeBy('date',store.get('sess_'+pr,[]),j.sess).map(e=>({...e,rpe:num(e.rpe,1,10)})));
- for(const [k,key] of [['weeks','mon'],['months','date'],['blocks','start']])if(j[k])store.set(k+'_'+pr,mergeBy(key,store.get(k+'_'+pr,[]),j[k]));
+ for(const [k,key] of [['pelvi','date'],['weeks','mon'],['months','date'],['blocks','start']])if(j[k])store.set(k+'_'+pr,mergeBy(key,store.get(k+'_'+pr,[]),j[k]));
  if(okDate(j.start)&&!store.get('start_'+pr,null))store.set('start_'+pr,j.start);
  return {prof:pr,n}}
 async function shareBackup(prof){const txt=exportData(prof);const name=`trasformazione-${PROFILES[prof].name.toLowerCase()}-${today()}.txt`;const file=new File([txt],name,{type:'text/plain'});
@@ -2570,36 +2582,60 @@ function dayPoster(d){for(const e of d.ex){const pp=posterFor(e.id);if(pp)return
 function dayMus(d){return [...new Set(d.ex.flatMap(e=>LIB[e.id].m))]}
 function dayThumb(d){const pp=dayPoster(d);return pp?`<img src="${pp}" alt="">`:bodyMap(dayMus(d).slice(0,6))}
 function dayCard(d){
- return `<div class="r" data-open-day="${d.d}"><div class="th">${dayThumb(d)}</div><div class="rt"><h4>${d.name}</h4><p>${DAYL[d.d]} · ${d.ex.length} esercizi · ${estMin(d)} min</p></div><span class="chv">›</span></div>`;
+ return `<div class="r" data-open-day="${d.d}"><div class="th">${dayThumb(d)}</div><div class="rt"><h4>${d.name}</h4><p>${dayLbl(S.prof,d)} · ${d.ex.length} esercizi · ${estMin(d)} min</p></div><span class="chv">›</span></div>`;
 }
 function estMin(d){let s=0;for(const e of d.ex){const r=LIB[e.id];if(r.an==='walk'||r.an==='bike'){s+=parseInt(e.r)||15;continue}s+=e.s*(0.75+e.rest/60)}return Math.round(s+8)}
 function dayProgress(d){let ok=0,tot=0,done=0;for(const e of d.ex){const n=isNaN(e.s)?1:+e.s;const k=Math.min(n,okSets(e.id));ok+=k;tot+=n;if(k>=n)done++}return {ok,tot,done}}
+// profili che scelgono il giorno da soli, senza seguire il calendario
+const FLEX={lei:1};
+const dayLbl=(prof,d)=>FLEX[prof]?'Giorno '+(PROFILES[prof].plan.findIndex(x=>x.d==d.d)+1):DAYL[d.d];
+function picked(prof){const x=store.get('oggi_'+prof,null);return x&&x.date===today()?x:null}
+function nextDay(prof){const p=PROFILES[prof];const l=store.get('sess_'+prof,[]).filter(s=>s.saved&&s.day!=null).sort((a,b)=>a.date<b.date?-1:1);const i=l.length?p.plan.findIndex(d=>d.d==l[l.length-1].day):-1;return p.plan[(i+1)%p.plan.length]}
+function lastDone(prof,dn){const l=store.get('sess_'+prof,[]).filter(s=>s.saved&&s.day==dn&&s.date<today()).sort((a,b)=>a.date<b.date?-1:1);return l.length?l[l.length-1]:null}
+let ASK=null;
+function askDay(force){const pr=S.prof;if(!FLEX[pr]||(!force&&(picked(pr)||S.view!=='oggi')))return;const m=$('#modal');if(m&&m.classList.contains('show')){ASK='wait';return}ASK=null;const nx=nextDay(pr);
+ modal(`<div class="kick">Ciao ${P().name}</div><h2>Che giorno è oggi?</h2><div class="group ask">${P().plan.map((d,i)=>{const l=lastDone(pr,d.d);return `<button class="r" data-askday="${d.d}"><span class="gn">${i+1}</span><span class="rt"><b>${d.name}</b><small>${l?'Fatto il '+ddmm(l.date):'Ancora da fare'} · ${estMin(d)} min</small></span>${d.d===nx.d?'<i>tocca a questo</i>':''}</button>`}).join('')}</div>`,'Oggi non mi alleno')}
+function askCycle(dn){modal(`<div class="kick">${dayLbl(S.prof,P().plan.find(d=>d.d==dn))}</div><h2>Hai le tue cose?</h2><p class="muted small">Serve solo per capire come arrivi all'allenamento.</p><div class="ask2"><button class="cta" data-askcyc="si" data-d="${dn}">Sì</button><button class="cta" data-askcyc="no" data-d="${dn}">No</button></div>`,'Preferisco non dirlo');$('#modal').dataset.askc=dn}
+function startDay(dn,cyc){const pr=S.prof;delete $('#modal').dataset.askc;$('#modal').classList.remove('show');store.set('oggi_'+pr,{date:today(),day:dn});
+ const l=store.get('sess_'+pr,[]);let s=l.find(x=>x.date===today());if(!s){s={date:today(),day:dn};l.push(s)}if(!s.saved)s.day=dn;if(cyc)s.cyc=cyc;else delete s.cyc;s.u=Date.now();saveSess(pr,l);S.day=dn;renderDay();window.scrollTo(0,0)}
+const pelviDone=(prof,t)=>store.get('pelvi_'+prof,[]).some(x=>x.date===t&&x.ok);
+function pelviHtml(prof){if(!FLEX[prof])return '';const t=today(),ok=pelviDone(prof,t);let n=0;for(let i=0;i<7;i++)if(pelviDone(prof,addDays(t,-i)))n++;
+ return `<div class="card lg pelvi"><div class="kick">Ogni giorno · 5 minuti</div><h4 style="margin-top:4px">Pavimento pelvico</h4>
+ <ol><li>Sdraiata, ginocchia piegate, pancia e glutei morbidi.</li><li><b>10 lente:</b> stringi come per trattenere pipì e aria, tieni 5 secondi respirando, poi rilascia del tutto per 5–10 secondi.</li><li>Riposa un minuto.</li><li><b>10 veloci:</b> stringi un secondo e rilascia bene.</li></ol>
+ <p class="muted small">Non trattenere il respiro e non farlo mentre fai pipì. Se senti dolore, fermati e chiedi a un'ostetrica o a un fisioterapista del pavimento pelvico.</p>
+ <button class="cta" data-pelvi>${ok?'Fatto oggi ✓':'Segna come fatto'}</button><p class="muted small" style="margin-top:8px">${n} ${n===1?'giorno':'giorni'} su 7</p></div>`}
+function growHtml(prof){const sv=store.get('sess_'+prof,[]).filter(s=>s.saved),rp=[...sv].sort((a,b)=>a.date<b.date?1:-1).find(s=>s.rpe);
+ const tr=ALLIDS().filter(id=>unitOf(id)!=='cardio').map(id=>({id,t:trend(prof,id)})).filter(x=>x.t&&x.t.h.length>1).sort((a,b)=>b.t.pct-a.t.pct);const up=tr.filter(x=>x.t.pct>0).slice(0,3);
+ return `<div class="card lg" data-view="progressi" style="cursor:pointer"><div class="kick">I tuoi progressi</div><p style="margin-top:4px"><b>${sv.length}</b> ${sv.length===1?'allenamento':'allenamenti'}${rp?` · ultima fatica <b>${rp.rpe}/10</b>`:''}</p>${up.length?up.map(x=>`<div class="gr"><span>${LIB[x.id].n}<small>${setTxt(x.id,x.t.f)} → ${setTxt(x.id,x.t.l)}</small></span><b class="pct up">+${x.t.pct}%</b></div>`).join(''):`<p class="muted small" style="margin-top:4px">${tr.length?'Carichi e ripetizioni come la prima volta: prova una ripetizione in più.':'Dalla seconda volta che ripeti un esercizio, qui vedi quanto sei migliorata.'}</p>`}</div>`}
 function unsaved(){const s=store.get('sess_'+S.prof,[]).find(x=>x.date===today());if(s&&s.saved)return null;if(!sessSummary(S.prof,today()).sets)return null;const g=s&&s.day!=null?s.day:(guessDay(S.prof,today())||{}).d;return g??null}
 function bkDue(prof){const b=store.get('bk_'+prof,null);const n=store.get('sess_'+prof,[]).filter(s=>s.saved&&(!b||s.date>b)).length;return n>=8}
 function vOggi(){
- const p=P();const wd=new Date().getDay();const d=p.plan.find(x=>x.d===wd);
- const next=p.plan.find(x=>x.d>wd)||p.plan[0];
+ const p=P();const wd=new Date().getDay();const fx=FLEX[S.prof],pk=fx&&picked(S.prof);const d=fx?(pk?p.plan.find(x=>x.d==pk.day):undefined):p.plan.find(x=>x.d===wd);
+ const next=fx?nextDay(S.prof):p.plan.find(x=>x.d>wd)||p.plan[0];
  const ph=p.phases[phaseIdx()];
  const nm=p.name.split(' ')[0];
  const tgt=d||next;
  const now=new Date();const dateS=`${DAYL[wd]} ${now.getDate()} ${['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][now.getMonth()]}`;
  const ws=weekStats(S.prof);const l=store.get('body_'+S.prof,[]);const pr=d?dayProgress(d):null;
  let h=`<div class="home"><section class="hm-h"><div class="kick">${dateS}</div><h1>Ciao ${nm}</h1>
- <p>${'Settimana '+Math.min(weekNo(S.prof),blockLen(p))+' di '+blockLen(p)+' · '}${d?(pr.done?`Allenamento in corso · ${pr.done} di ${d.ex.length} esercizi`:'Oggi si allena'):`Oggi recupero · ${DAYL[next.d].toLowerCase()} ${next.name.split('·')[0].trim()}`}</p></section>
- ${unsaved()?`<div class="unsv lg"><p><b>Allenamento non ancora salvato</b><br><span class="muted small">Le serie sono al sicuro, manca la chiusura.</span></p><button class="cta sm" data-savews="${unsaved()}">Salva</button></div>`:''}<div class="nxt lg" data-open-day="${tgt.d}"><div class="ph">${dayThumb(tgt)}</div><div style="flex:1;min-width:0"><small>${d?'ALLENAMENTO DI OGGI':'PROSSIMO ALLENAMENTO'}</small><h3>${tgt.name}</h3><p>${d?'Oggi':DAYL[tgt.d]} · ${tgt.ex.length} esercizi · ${estMin(tgt)} min</p></div></div>
+ <p>${'Settimana '+Math.min(weekNo(S.prof),blockLen(p))+' di '+blockLen(p)+' · '}${d?(pr.done?`Allenamento in corso · ${pr.done} di ${d.ex.length} esercizi`:'Oggi si allena'):(fx?'Scegli tu quando allenarti':`Oggi recupero · ${DAYL[next.d].toLowerCase()} ${next.name.split('·')[0].trim()}`)}</p></section>
+ ${unsaved()?`<div class="unsv lg"><p><b>Allenamento non ancora salvato</b><br><span class="muted small">Le serie sono al sicuro, manca la chiusura.</span></p><button class="cta sm" data-savews="${unsaved()}">Salva</button></div>`:''}<div class="nxt lg" ${fx&&!d?'data-ask':`data-open-day="${tgt.d}"`}><div class="ph">${dayThumb(tgt)}</div><div style="flex:1;min-width:0"><small>${d?'ALLENAMENTO DI OGGI':'PROSSIMO ALLENAMENTO'}</small><h3>${tgt.name}</h3><p>${fx?dayLbl(S.prof,tgt):d?'Oggi':DAYL[tgt.d]} · ${tgt.ex.length} esercizi · ${estMin(tgt)} min</p></div></div>
  <div class="duo"><div class="lg"><small>Allenamenti salvati</small><b>${weekSummary(S.prof,mondayOf()).n} di ${p.days.length}</b><div class="bar"><i style="width:${Math.min(100,weekSummary(S.prof,mondayOf()).n/p.days.length*100)}%"></i></div></div>
  <div class="lg" data-view="progressi" style="cursor:pointer"><small>Vita</small><b>${lastOf(l,'v')!=null?lastOf(l,'v')+' cm':'— cm'}</b><p>${lastOf(l,'w')!=null?'Peso '+lastOf(l,'w')+' kg':'Misurala domattina'}</p></div></div>`;
  if(bkDue(S.prof))h+=`<div class="unsv lg"><p><b>Fai una copia dei dati</b><br><span class="muted small">Due settimane di allenamenti sono solo su questo telefono.</span></p><button class="cta sm" data-share>Salva backup</button></div>`;
- if(!d)h+=`<div class="card lg"><div class="kick">Oggi niente pesi</div><ul class="tick">${S.prof==='lei'?'<li>Fai 8.000 passi (o 30\' di camminata sul tapis roulant)</li><li>Stretching 10\' per anche e femorali</li>':'<li>Recupera: è il giorno in cui il muscolo cresce</li><li>Cammina 20–30\' (aiuta il recupero)</li>'}</ul></div>`;
+ if(fx)h+=growHtml(S.prof)+pelviHtml(S.prof);
+ if(!d&&!fx)h+=`<div class="card lg"><div class="kick">Oggi niente pesi</div><ul class="tick">${S.prof==='lei'?'<li>Fai 8.000 passi (o 30\' di camminata sul tapis roulant)</li><li>Stretching 10\' per anche e femorali</li>':'<li>Recupera: è il giorno in cui il muscolo cresce</li><li>Cammina 20–30\' (aiuta il recupero)</li>'}</ul></div>`;
  if(weekNo(S.prof)>blockLen(p))h+=`<div class="card lg"><div class="kick">Blocco di 3 mesi completato</div><h4 style="margin-top:4px">È ora del cambio</h4><p style="margin-top:4px">Nuovi carichi, nuovi esercizi: il corpo si adatta, e cambiare lo fa ripartire verso l'obiettivo.</p><button class="cta" data-newblock>Inizia il nuovo blocco</button></div>`;
  if(d)h+=`<div class="card lg"><div class="kick">Fase attuale · ${ph.w}</div><h4 style="margin-top:4px">${ph.t}</h4><p style="margin-top:4px">${ph.d}</p></div>`;
  h+=`</div>`;
+ if(fx&&d)h+=`<div class="row2"><button class="lnk" data-ask>Cambia giorno</button></div>`;
+ if(fx&&!d)h+=`<button class="cta float" data-ask><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Mi alleno</button>`;
  if(d)h+=`<button class="cta float" data-open-day="${d.d}"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>${pr.ok?'Continua':'Inizia'}</button>`;
  return h;
 }
 function vScheda(){
  const p=P();const ph=phaseIdx();const ph2=PHYS[S.prof];
- let h=`<section class="hero sm"><div class="kick">${p.days.length} giorni · ${p.days.map(x=>DAYN[x]).join(' · ')}</div><h1>Scheda</h1><p>${p.info}</p></section>`;
+ let h=`<section class="hero sm"><div class="kick">${p.days.length} giorni · ${FLEX[S.prof]?'quando vuoi tu':p.days.map(x=>DAYN[x]).join(' · ')}</div><h1>Scheda</h1><p>${p.info}</p></section>`;
  h+=`<div class="phases">${p.phases.map((f,i)=>`<button class="ph ${i===ph?'on':''}" data-phase="${i}"><b>${f.t.split('·')[0]}</b><small>${f.w}</small></button>`).join('')}</div>
  <p class="phase-d">${p.phases[ph].d}</p>${store.get('phase_'+S.prof,null)!=null?`<div class="row2" style="margin-top:0"><button class="lnk" data-phase="auto">Fase scelta a mano · torna automatica</button></div>`:''}`;
  h+=`<div class="sec">Allenamenti</div><div class="group">${p.plan.map(d=>dayCard(d)).join('')}</div>`;
@@ -2616,9 +2652,9 @@ function ring(ok,n){
 }
 function vDay(dn){
  const p=P();const d=p.plan.find(x=>x.d==dn);const ph=phaseIdx();const pr=dayProgress(d);const pp=dayPoster(d);const mus=dayMus(d);
- let h=`<div class="dh ${pp?'':'nopic'}">${pp?`<img src="${pp}" alt="">`:bodyMap(mus.slice(0,6))}<div class="ttl"><div class="kick">${DAYL[d.d]} · ${p.phases[ph].t.split('·')[0].trim()}</div><h1>${d.name}</h1><p>${d.ex.length} esercizi · circa ${estMin(d)} minuti</p></div></div>
+ let h=`<div class="dh ${pp?'':'nopic'}">${pp?`<img src="${pp}" alt="">`:bodyMap(mus.slice(0,6))}<div class="ttl"><div class="kick">${dayLbl(S.prof,d)} · ${p.phases[ph].t.split('·')[0].trim()}</div><h1>${d.name}</h1><p>${d.ex.length} esercizi · circa ${estMin(d)} minuti</p></div></div>
  <div class="stats"><div class="stat"><small>Completati</small><b>${pr.done} di ${d.ex.length}</b></div><div class="stat"><small>Serie</small><b>${pr.ok} / ${pr.tot}</b></div><div class="stat"><small>Durata</small><b>${(()=>{const m=durMin(store.get('sess_'+S.prof,[]).find(x=>x.date===today()));return m?m+" min":'—'})()}</b></div></div>
- ${(()=>{const last=diary(S.prof,40).find(x=>x.date!==today()&&x.ss.day==d.d&&(x.ss.note||x.ss.rpe||x.ex.some(e=>e.notes.length)));return last?`<div class="card" style="margin-top:12px"><div class="kick">L'ultima volta · ${ddmm(last.date)}</div>${diaryHtml(last).replace('class="dy"','class="dy last"')}</div>`:''})()}<div class="card warm" style="margin-top:12px"><b>Riscaldamento · 6–8 minuti</b><p class="small" style="margin-top:4px">5' di cyclette o tapis + 2 serie leggere del primo esercizio (12 rip con il 40%, 6 rip con il 70%).</p></div>
+ ${(()=>{const last=diary(S.prof,40).find(x=>x.date!==today()&&x.ss.day==d.d&&(x.ss.note||x.ss.rpe||x.ex.some(e=>e.notes.length)));return last?`<div class="card" style="margin-top:12px"><div class="kick">L'ultima volta · ${ddmm(last.date)}</div>${diaryHtml(last).replace('class="dy"','class="dy last"')}</div>`:''})()}${(store.get('sess_'+S.prof,[]).find(x=>x.date===today())||{}).cyc==='si'?`<div class="note hot" style="margin-top:12px"><b>Oggi vai a sensazione.</b> Se ti senti bene, allenati normalmente. Se sei scarica, togli una serie a ogni esercizio. Con dolore forte, riposo o una camminata.</div>`:''}<div class="card warm" style="margin-top:12px"><b>Riscaldamento · 6–8 minuti</b><p class="small" style="margin-top:4px">5' di cyclette o tapis + 2 serie leggere del primo esercizio (12 rip con il 40%, 6 rip con il 70%).</p></div>
  <div class="sec">Esercizi</div><div class="group">`;
  h+=d.ex.map((e,i)=>{const x=LIB[e.id];const nS=isNaN(e.s)?1:+e.s;const okN=Math.min(nS,okSets(e.id));
   return `<div class="r" data-ex="${i}"><div class="th">${exThumb(e.id,i)}</div><div class="rt"><h4>${x.n}</h4><p>${e.s} × ${e.r}${okN&&okN<nS?` · ${okN} di ${nS}`:e.tempo?` · tempo ${e.tempo}`:e.rest?` · recupero ${fmtRest(e.rest)}`:''}</p></div>${ring(okN,nS)}</div>`}).join('');
@@ -2701,7 +2737,7 @@ function diary(prof,n){const dates=new Set(store.get('sess_'+prof,[]).filter(s=>
  for(const id of ALLIDS())for(const en of store.get(`log_${prof}_${id}`,[]))if((en.sets||[]).some(s=>s&&(s.ok||s.kg!=null))||en.note||(en.tags||[]).length)dates.add(en.date);
  return [...dates].sort().reverse().slice(0,n||30).map(date=>{const ss=store.get('sess_'+prof,[]).find(x=>x.date===date)||{};const dd=p.plan.find(x=>x.d==ss.day);return {date,ss,day:dd,ex:dayEntries(prof,date)}})}
 function diaryHtml(e){const notes=e.ex.filter(x=>x.notes.length);
- return `<div class="dy"><div class="dy-h"><b>${DAYL[new Date(e.date+'T12:00').getDay()]} ${ddmm(e.date)}</b><span>${e.day?e.day.name:''}</span>${e.ss.rpe?`<i>fatica ${e.ss.rpe}/10</i>`:''}${durMin(e.ss)?`<i>${durMin(e.ss)} min</i>`:''}${e.ss.saved?`<i class="ok">${e.ss.auto?'salvato in automatico':'salvato'}</i>`:''}</div>
+ return `<div class="dy"><div class="dy-h"><b>${DAYL[new Date(e.date+'T12:00').getDay()]} ${ddmm(e.date)}</b><span>${e.day?e.day.name:''}</span>${e.ss.cyc==='si'?'<i>ciclo</i>':''}${e.ss.rpe?`<i>fatica ${e.ss.rpe}/10</i>`:''}${durMin(e.ss)?`<i>${durMin(e.ss)} min</i>`:''}${e.ss.saved?`<i class="ok">${e.ss.auto?'salvato in automatico':'salvato'}</i>`:''}</div>
  ${e.ss.note?`<p class="dy-n">“${esc(e.ss.note)}”</p>`:''}<p class="small muted" style="margin:4px 0 0">${e.ex.length} esercizi · ${e.ex.reduce((a,x)=>a+x.sets.length,0)} serie</p>
  ${notes.map(x=>`<p class="small" style="margin:4px 0 0"><b>${x.n}:</b> ${esc(x.notes.join(' · '))}</p>`).join('')}</div>`}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -2727,7 +2763,7 @@ function drawEx(){
  const tr=cardio?null:trend(S.prof,e.id);
  const histHtml=tr?`<div class="card hist"><div class="kick">Andamento</div>
    <div class="trend"><div><small>Partenza ${ddmm(tr.h[0].date)}</small><b>${tr.f.kg}<i>kg</i> × ${tr.f.r}</b></div><div class="arr">→</div><div><small>Ultima ${ddmm(tr.h[tr.h.length-1].date)}</small><b>${tr.l.kg}<i>kg</i> × ${tr.l.r}</b></div><div class="pct ${tr.pct>0?'up':tr.pct<0?'down':''}">${tr.pct>0?'+':''}${tr.pct}%</div></div>
-   ${spark(tr.h.map(x=>topSet(x).kg))}
+   ${spark(tr.h.map(x=>{const z=topSet(x);return z.kg?e1rm(z):z.r}))}
    <p class="small muted">Massimale stimato: ${tr.e1f} → <b>${tr.e1l} kg</b> · stesso carico da ${tr.wk} ${tr.wk===1?'settimana':'settimane'}${tr.wk>=3?' → <span class="hotx">prova ad aumentare</span>':''}</p>
    <div class="hl">${[...tr.h].reverse().slice(0,6).map(x=>`<div><span>${ddmm(x.date)}</span><span>${x.sets.filter(s=>s&&s.kg!=null&&s.r).map(s=>s.kg+'×'+s.r).join(' · ')}</span>${x.note||(x.tags||[]).length?`<em>${esc([...(x.tags||[]),x.note].filter(Boolean).join(' · '))}</em>`:''}</div>`).join('')}</div></div>`:'';
  const tags=cur.tags||[];
@@ -2850,7 +2886,7 @@ function vProg(){
  ${weeksHtml()}
  ${(()=>{const dl=diary(S.prof,12);return `<div class="kick pad">Diario allenamenti</div><div class="card">${dl.length?dl.map(diaryHtml).join(''):'<p class="muted small" style="margin:0">Qui trovi ogni seduta con fatica, note e sensazioni: serve per migliorare un po\' ogni settimana.</p>'}</div>`})()}
  <div class="kick pad">Esercizi · dalla partenza a oggi</div>
- ${rows.length?rows.map(({id,tr})=>`<div class="card prow"><div class="pl"><h4>${LIB[id].n}</h4><p class="small muted">${tr.f.kg} → <b class="w">${tr.l.kg} kg</b> · ${tr.h.length} sedute · stesso carico da ${tr.wk} sett.</p></div><div class="pct ${tr.pct>0?'up':tr.pct<0?'down':''}">${tr.pct>0?'+':''}${tr.pct}%</div>${spark(tr.h.map(x=>topSet(x).kg),300,46)}</div>`).join(''):'<div class="card"><p class="muted">Quando registri le serie, qui vedi ogni esercizio dalla partenza a oggi.</p></div>'}
+ ${rows.length?rows.map(({id,tr})=>`<div class="card prow"><div class="pl"><h4>${LIB[id].n}</h4><p class="small muted">${setTxt(id,tr.f)} → <b class="w">${setTxt(id,tr.l)}</b> · ${tr.h.length} ${tr.h.length===1?'seduta':'sedute'}</p></div><div class="pct ${tr.pct>0?'up':tr.pct<0?'down':''}">${tr.pct>0?'+':''}${tr.pct}%</div>${spark(tr.h.map(x=>{const z=topSet(x);return z.kg?e1rm(z):z.r}),300,46)}</div>`).join(''):'<div class="card"><p class="muted">Quando registri le serie, qui vedi ogni esercizio dalla partenza a oggi.</p></div>'}
  <div class="card"><div class="kick">Storico misure</div>${l.length?`<table class="tb">${[...l].reverse().slice(0,20).map(x=>`<tr><td>${ddmm(x.d)}</td><td>${x.w!=null?x.w+' kg':'–'}</td><td>${x.v!=null?x.v+' cm':'–'}</td><td style="text-align:right"><button class="del" data-delw="${x.d}" aria-label="Elimina">✕</button></td></tr>`).join('')}</table>`:'<p class="muted">Ancora nessuna misurazione.</p>'}</div>
  ${ghHtml()}
  <div class="card warm"><div class="kick">I tuoi dati</div>
@@ -2873,9 +2909,13 @@ function offlineStatus(){const o=$('#offl');if(!o)return;const c=navigator.servi
 // ---------- Eventi ----------
 function renderDay(){applyWeek();S.view='day';setWallpaper(false);$('#top').innerHTML=header('day');$('#main').innerHTML=vDay(S.day);$('#bot').innerHTML=nav();mount($('#main'));syncBadge()}
 document.addEventListener('click',ev=>{flushNote();
- const t=ev.target.closest('button,[data-open-day],[data-ex],[data-view],[data-mdclose]');if(!t)return;
+ const t=ev.target.closest('button,[data-open-day],[data-ask],[data-ex],[data-view],[data-mdclose]');if(!t)return;
  if(t.hasAttribute('data-finish')){closeEx();setTimeout(()=>{const n=$('#sessnote');n&&n.scrollIntoView({behavior:'smooth',block:'center'})},450);return}
- if(t.hasAttribute('data-mdclose')){$('#modal').classList.remove('show');return}
+ if(t.hasAttribute('data-ask')){askDay(true);return}
+ if(t.hasAttribute('data-pelvi')){const k='pelvi_'+S.prof,d=today(),l=store.get(k,[]);let e=l.find(x=>x.date===d);if(!e){e={date:d};l.push(e)}e.ok=!e.ok;e.u=Date.now();store.set(k,l);ghLater();render();return}
+ if(t.dataset.askday){askCycle(+t.dataset.askday);return}
+ if(t.dataset.askcyc){startDay(+t.dataset.d,t.dataset.askcyc);return}
+ if(t.hasAttribute('data-mdclose')){const m=$('#modal');if(m.dataset.askc&&t.tagName==='BUTTON'){startDay(+m.dataset.askc,null);return}delete m.dataset.askc;m.classList.remove('show');if(ASK==='wait')setTimeout(()=>askDay(),250);return}
  if(t.dataset.savews){const day=S.view==='day';saveWorkout(+t.dataset.savews);day?renderDay():render();return}
  if(t.dataset.saveforce){$('#modal').classList.remove('show');saveWorkout(+t.dataset.saveforce,true);S.view==='day'?renderDay():render();return}
  if(t.dataset.bm){BM=t.dataset.bm;drawChart();return}
@@ -2932,7 +2972,7 @@ document.addEventListener('input',ev=>{const i=ev.target;const v=i.value;if(i.id
 document.addEventListener('change',ev=>{const i=ev.target;if(i.id==='impfile'&&i.files[0]){i.files[0].text().then(doImport);i.value=''}else flushNote()});
 function leave(){flushNote();mirrorNow()}
 addEventListener('pagehide',leave);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return leave();if(WLON)keepAwake(true);try{actx&&actx.state!=='running'&&actx.resume()}catch(e){}if(TM.id)tick();if(S.dayStamp!==today()){S.dayStamp=today();checkRollover();if(S.view==='oggi'&&!$('#sheet').classList.contains('open'))render()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return leave();if(WLON)keepAwake(true);try{actx&&actx.state!=='running'&&actx.resume()}catch(e){}if(TM.id)tick();if(S.dayStamp!==today()){S.dayStamp=today();checkRollover();if(FLEX[S.prof]&&S.view==='day'&&!$('#sheet').classList.contains('open'))S.view='oggi';if(S.view==='oggi'&&!$('#sheet').classList.contains('open'))render();setTimeout(()=>askDay(),700)}});
 
 // misura l'altezza davvero visibile (bug iOS 26 nelle app sulla Home: dopo la tastiera o all'avvio
 // la vista resta accorciata e compare una banda in basso). Rimisura e, se serve, forza WebKit a ricalcolare.
@@ -2948,6 +2988,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return leav
  document.addEventListener('focusout',()=>setTimeout(()=>{if(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;fix();if(H()<maxH-20)remeasure()},450));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{fix();if(H()<maxH-20||H()<screen.height-120)remeasure()},250)});
  addEventListener('pageshow',()=>setTimeout(remeasure,300));setTimeout(fix,500);setTimeout(()=>{if(H()<screen.height-120)remeasure()},900);setTimeout(fix,1500)})();
-S.dayStamp=today();render();requestAnimationFrame(animLoop);initDB();resumeTimer();initStorage().then(()=>{setTimeout(checkRollover,500);ghLater(2500)});
+S.dayStamp=today();render();requestAnimationFrame(animLoop);initDB();resumeTimer();initStorage().then(()=>{setTimeout(checkRollover,500);setTimeout(()=>askDay(),900);ghLater(2500)});
 </script>
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js');navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active&&r.active.postMessage('fill'),4000));navigator.serviceWorker.addEventListener('controllerchange',()=>setTimeout(()=>navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage('fill'),4000))}</script></body></html>

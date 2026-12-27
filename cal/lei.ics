@@ -26,114 +26,89 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:lei-1@trasformazione
-DTSTAMP:20261227T150000Z
+DTSTAMP:20261227T160000Z
+SEQUENCE:1
 DTSTART;TZID=Europe/Rome:20261228T180000
 DTEND;TZID=Europe/Rome:20261228T190000
 RRULE:FREQ=WEEKLY;BYDAY=MO
-SUMMARY:Glutei · Forza: Hip thrust con bilanciere\, Stacco rumeno con bi
- lanciere\, Bulgarian split squat e altri 4
-DESCRIPTION:Oggi ti aspettano:\n1. Hip thrust con bilanciere · 8–10\n2
- . Stacco rumeno con bilanciere · 8\n3. Bulgarian split squat · 10 per 
- gamba\n4. Iperestensioni per glutei · 15\n5. Abduzioni seduta con elast
- ico · 20 + 10 parziali\n6. Plank · 40"\n7. Camminata in salita · 20'\
- n\nLe serie della settimana e i pesi dell'ultima volta sono nell'app. A 
- fine seduta premi "Salva allenamento".
+SUMMARY:Ti alleni oggi? Apri l'app e scegli il giorno
+DESCRIPTION:L'app ti dice a quale allenamento sei arrivata. A fine seduta
+  dai un voto e premi "Salva allenamento".
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Glutei · Forza: Hip thrust con bilanciere\, Stacco rumeno co
- n bilanciere\, Bulgarian split squat e altri 4
+DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Glutei · Forza: Hip thrust con bilanciere\, Stacco rumeno co
- n bilanciere\, Bulgarian split squat e altri 4
+DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
 TRIGGER:-PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:lei-2@trasformazione
-DTSTAMP:20261227T150000Z
+DTSTAMP:20261227T160000Z
+SEQUENCE:1
 DTSTART;TZID=Europe/Rome:20261229T180000
 DTEND;TZID=Europe/Rome:20261229T190000
 RRULE:FREQ=WEEKLY;BYDAY=TU
-SUMMARY:Upper + Core: Lat machine presa larga\, Rematore manubrio a un br
- accio\, Chest press e altri 6
-DESCRIPTION:Oggi ti aspettano:\n1. Lat machine presa larga · 10–12\n2.
-  Rematore manubrio a un braccio · 12 per braccio\n3. Chest press · 12\
- n4. Lento avanti manubri seduto · 12\n5. Alzate laterali manubri · 15\
- n6. Face pull alla corda · 15\n7. Push-down alla corda · 15\n8. Crunch
-  al cavo in ginocchio · 15\n9. Dead bug · 10 per lato\n\nLe serie dell
- a settimana e i pesi dell'ultima volta sono nell'app. A fine seduta prem
- i "Salva allenamento".
+SUMMARY:Ti alleni oggi? Apri l'app e scegli il giorno
+DESCRIPTION:L'app ti dice a quale allenamento sei arrivata. A fine seduta
+  dai un voto e premi "Salva allenamento".
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Upper + Core: Lat machine presa larga\, Rematore manubrio a u
- n braccio\, Chest press e altri 6
+DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Upper + Core: Lat machine presa larga\, Rematore manubrio a u
- n braccio\, Chest press e altri 6
+DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
 TRIGGER:-PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:lei-4@trasformazione
-DTSTAMP:20261227T150000Z
+DTSTAMP:20261227T160000Z
+SEQUENCE:1
 DTSTART;TZID=Europe/Rome:20261231T180000
 DTEND;TZID=Europe/Rome:20261231T190000
 RRULE:FREQ=WEEKLY;BYDAY=TH
-SUMMARY:Gambe complete: Squat con bilanciere\, Affondi in camminata\, Leg
-  curl sdraiato e altri 4
-DESCRIPTION:Oggi ti aspettano:\n1. Squat con bilanciere · 8–10\n2. Aff
- ondi in camminata · 12 per gamba\n3. Leg curl sdraiato · 12\n4. Glute 
- bridge con elastico · 15 + 2" pausa\n5. Kickback glutei al cavo · 15 p
- er gamba\n6. Crunch inverso · 15\n7. Cyclette · 15'\n\nLe serie della 
- settimana e i pesi dell'ultima volta sono nell'app. A fine seduta premi 
- "Salva allenamento".
+SUMMARY:Ti alleni oggi? Apri l'app e scegli il giorno
+DESCRIPTION:L'app ti dice a quale allenamento sei arrivata. A fine seduta
+  dai un voto e premi "Salva allenamento".
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Gambe complete: Squat con bilanciere\, Affondi in camminata\,
-  Leg curl sdraiato e altri 4
+DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Gambe complete: Squat con bilanciere\, Affondi in camminata\,
-  Leg curl sdraiato e altri 4
+DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
 TRIGGER:-PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:lei-5@trasformazione
-DTSTAMP:20261227T150000Z
+DTSTAMP:20261227T160000Z
+SEQUENCE:1
 DTSTART;TZID=Europe/Rome:20270101T180000
 DTEND;TZID=Europe/Rome:20270101T190000
 RRULE:FREQ=WEEKLY;BYDAY=FR
-SUMMARY:Glutei · Pump + Total: Hip thrust con bilanciere\, Abduzioni sed
- uta con elastico\, Stacco rumeno con manubri e altri 5
-DESCRIPTION:Oggi ti aspettano:\n1. Hip thrust con bilanciere · 15\n2. Ab
- duzioni seduta con elastico · 20\n3. Stacco rumeno con manubri · 10 pe
- r gamba\n4. Goblet squat manubrio · 12\n5. Lat machine presa stretta ·
-  12\n6. Pectoral machine · 15\n7. Plank · 45"\n8. Camminata in salita 
- · 25'\n\nLe serie della settimana e i pesi dell'ultima volta sono nell'
- app. A fine seduta premi "Salva allenamento".
+SUMMARY:Ti alleni oggi? Apri l'app e scegli il giorno
+DESCRIPTION:L'app ti dice a quale allenamento sei arrivata. A fine seduta
+  dai un voto e premi "Salva allenamento".
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Glutei · Pump + Total: Hip thrust con bilanciere\, Abduzioni
-  seduta con elastico\, Stacco rumeno con manubri e altri 5
+DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Glutei · Pump + Total: Hip thrust con bilanciere\, Abduzioni
-  seduta con elastico\, Stacco rumeno con manubri e altri 5
+DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
 TRIGGER:-PT9H
 END:VALARM
 END:VEVENT
