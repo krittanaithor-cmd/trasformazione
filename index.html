@@ -2398,7 +2398,9 @@ function unitOf(id){const x=LIB[id];if(x.u)return x.u;if(x.an==='walk'||x.an==='
 const TAGS=['Movimento strano','Dolore / fastidio','Ottima sensazione','Tecnica da sistemare','Macchina occupata','Carico aumentato'];
 function topSet(en){let best=null;for(const s of (en.sets||[])){if(s&&s.kg!=null&&s.r){if(!best||s.kg>best.kg||(s.kg===best.kg&&s.r>best.r))best=s}}return best}
 const e1rm=s=>s?Math.round(s.kg*(1+Math.min(s.r,15)/30)*10)/10:0;
-function hist(prof,id){return store.get(`log_${prof}_${id}`,[]).filter(e=>(e.sets||[]).some(s=>s&&s.kg!=null&&s.r)).sort((a,b)=>a.date<b.date?-1:1)}
+// ripartenza da zero: da questa data partono settimane e progressi; gli allenamenti di prima restano nel diario
+const ZERO={kri:'2026-12-28'};
+function hist(prof,id){return store.get(`log_${prof}_${id}`,[]).filter(e=>e.date>=(ZERO[prof]||'')&&(e.sets||[]).some(s=>s&&s.kg!=null&&s.r)).sort((a,b)=>a.date<b.date?-1:1)}
 function trend(prof,id){const h=hist(prof,id);if(!h.length)return null;const f=topSet(h[0]),l=topSet(h[h.length-1]);
  let same=0;const lk=l.kg;let firstSame=h[h.length-1].date;for(let i=h.length-1;i>=0;i--){const t=topSet(h[i]);if(t&&t.kg===lk){firstSame=h[i].date}else break}
  const wk=Math.floor((new Date(today())-new Date(firstSame))/6048e5);
@@ -2635,7 +2637,7 @@ const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Strin
 function mondayOf(s){const d=new Date((s||today())+'T12:00:00');const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return ds(d)}
 function addDays(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return ds(d)}
 function startOf(prof){return store.get('start_'+prof,null)}
-function weekNo(prof){const st=startOf(prof);if(!st)return 1;return Math.floor((new Date(mondayOf())-new Date(mondayOf(st)))/6048e5)+1}
+function weekNo(prof){let st=startOf(prof);if(!st)return 1;if(st<(ZERO[prof]||'')){st=ZERO[prof];store.set('start_'+prof,st)}return Math.max(1,Math.round((new Date(mondayOf())-new Date(mondayOf(st)))/6048e5)+1)}
 function blockLen(p){const m=(p.phases[p.phases.length-1].w||'').match(/(\d+)\D*$/);return m?+m[1]:13}
 function autoPhase(p,w){for(let i=0;i<p.phases.length;i++){const m=(p.phases[i].w||'').match(/(\d+)\D+(\d+)/);if(m&&w<=+m[2])return i}return p.phases.length-1}
 const ALLIDS=()=>Object.keys(LIB);
@@ -2650,7 +2652,7 @@ function improvements(prof,from,to){const out=[];const ids=ALLIDS();
  return out.sort((x,y)=>y.d-x.d)}
 function modal(html,btn){let m=$('#modal');if(!m){m=document.createElement('div');m.id='modal';document.body.appendChild(m)}
  m.innerHTML=`<div class="md-bg" data-mdclose></div><div class="md lg">${html}<button class="cta" data-mdclose>${btn||'Ok'}</button></div>`;m.classList.add('show')}
-function closeWeek(prof,mon,silent){const wl=store.get('weeks_'+prof,[]);const w=weekSummary(prof,mon);if(!w.n)return null;const old=wl.find(x=>x.mon===mon);if(old){Object.assign(old,w);store.set('weeks_'+prof,wl);return null}
+function closeWeek(prof,mon,silent){if(addDays(mon,7)<=(ZERO[prof]||''))return null;const wl=store.get('weeks_'+prof,[]);const w=weekSummary(prof,mon);if(!w.n)return null;const old=wl.find(x=>x.mon===mon);if(old){Object.assign(old,w);store.set('weeks_'+prof,wl);return null}
  w.closed=today();wl.push(w);wl.sort((a,b)=>a.mon<b.mon?-1:1);store.set('weeks_'+prof,wl);pushLater('weeks/'+prof,()=>({prof,entries:store.get('weeks_'+prof,[]),u:Date.now()}));
  const p=PROFILES[prof];const nm=p.name.split(' ')[0];
  let h=`<div class="md-ic">🌙</div><h2>Settimana chiusa</h2><p class="muted">Okay ${nm}, riposati. Ho preso nota di quello che hai fatto questa settimana: ti aspetto alla prossima.</p>
