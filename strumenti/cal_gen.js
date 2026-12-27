@@ -12,8 +12,8 @@ for(const [pr,t] of Object.entries(T)){const p=PR[pr];
  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Trasformazione//IT','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Allenamenti '+p.name,'X-WR-TIMEZONE:Europe/Rome','REFRESH-INTERVAL;VALUE=DURATION:PT12H','X-PUBLISHED-TTL:PT12H',...TZ];
  for(const d of p.plan){const day=new Date(Date.UTC(2026,11,27+d.d)).toISOString().slice(0,10).replace(/-/g,'');const names=[...new Set(d.ex.map(e=>short(LIB[e.id].n)))];
   const flex=pr==='lei';// sceglie lei il giorno nell'app
-  const sum=flex?'Ti alleni oggi? Apri l\'app e scegli il giorno':`${d.name}: ${names.slice(0,3).join(', ')} e altri ${names.length-3}`;
-  const desc=flex?'L\'app ti dice a quale allenamento sei arrivata. A fine seduta dai un voto e premi "Salva allenamento".':`Oggi ti aspettano:\n${d.ex.map((e,i)=>`${i+1}. ${short(LIB[e.id].n)} · ${e.r}`).join('\n')}\n\nLe serie della settimana e i pesi dell'ultima volta sono nell'app. A fine seduta premi "Salva allenamento".`;
+  const sum=flex?'Ti alleni oggi? Apri l\'app e dimmi che giorno è':`${d.name}: ${names.slice(0,3).join(', ')} e altri ${names.length-3}`;
+  const desc=flex?'L\'app ti mostra l\'allenamento che ti tocca. A fine seduta dai un voto e premi "Salva allenamento".':`Oggi ti aspettano:\n${d.ex.map((e,i)=>`${i+1}. ${short(LIB[e.id].n)} · ${e.r}`).join('\n')}\n\nLe serie della settimana e i pesi dell'ultima volta sono nell'app. A fine seduta premi "Salva allenamento".`;
   L.push('BEGIN:VEVENT',`UID:${pr}-${d.d}@trasformazione`,'DTSTAMP:20261227T160000Z','SEQUENCE:1',`DTSTART;TZID=Europe/Rome:${day}T${t.a}`,`DTEND;TZID=Europe/Rome:${day}T${t.b}`,`RRULE:FREQ=WEEKLY;BYDAY=${BD[d.d]}`,'SUMMARY:'+esc(sum),'DESCRIPTION:'+esc(desc),'TRANSP:TRANSPARENT');
   for(const a of t.al)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(sum),'TRIGGER:'+a,'END:VALARM');
   L.push('END:VEVENT')}

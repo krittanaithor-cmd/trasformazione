@@ -31,18 +31,18 @@ SEQUENCE:1
 DTSTART;TZID=Europe/Rome:20261228T180000
 DTEND;TZID=Europe/Rome:20261228T190000
 RRULE:FREQ=WEEKLY;BYDAY=MO
-SUMMARY:Ti alleni oggi? Apri l'app e scegli il giorno
-DESCRIPTION:L'app ti dice a quale allenamento sei arrivata. A fine seduta
-  dai un voto e premi "Salva allenamento".
+SUMMARY:Ti alleni oggi? Apri l'app e dimmi che giorno è
+DESCRIPTION:L'app ti mostra l'allenamento che ti tocca. A fine seduta dai
+  un voto e premi "Salva allenamento".
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
+DESCRIPTION:Ti alleni oggi? Apri l'app e dimmi che giorno è
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
+DESCRIPTION:Ti alleni oggi? Apri l'app e dimmi che giorno è
 TRIGGER:-PT9H
 END:VALARM
 END:VEVENT
@@ -53,18 +53,18 @@ SEQUENCE:1
 DTSTART;TZID=Europe/Rome:20261229T180000
 DTEND;TZID=Europe/Rome:20261229T190000
 RRULE:FREQ=WEEKLY;BYDAY=TU
-SUMMARY:Ti alleni oggi? Apri l'app e scegli il giorno
-DESCRIPTION:L'app ti dice a quale allenamento sei arrivata. A fine seduta
-  dai un voto e premi "Salva allenamento".
+SUMMARY:Ti alleni oggi? Apri l'app e dimmi che giorno è
+DESCRIPTION:L'app ti mostra l'allenamento che ti tocca. A fine seduta dai
+  un voto e premi "Salva allenamento".
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
+DESCRIPTION:Ti alleni oggi? Apri l'app e dimmi che giorno è
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
+DESCRIPTION:Ti alleni oggi? Apri l'app e dimmi che giorno è
 TRIGGER:-PT9H
 END:VALARM
 END:VEVENT
@@ -75,18 +75,18 @@ SEQUENCE:1
 DTSTART;TZID=Europe/Rome:20261231T180000
 DTEND;TZID=Europe/Rome:20261231T190000
 RRULE:FREQ=WEEKLY;BYDAY=TH
-SUMMARY:Ti alleni oggi? Apri l'app e scegli il giorno
-DESCRIPTION:L'app ti dice a quale allenamento sei arrivata. A fine seduta
-  dai un voto e premi "Salva allenamento".
+SUMMARY:Ti alleni oggi? Apri l'app e dimmi che giorno è
+DESCRIPTION:L'app ti mostra l'allenamento che ti tocca. A fine seduta dai
+  un voto e premi "Salva allenamento".
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
+DESCRIPTION:Ti alleni oggi? Apri l'app e dimmi che giorno è
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
+DESCRIPTION:Ti alleni oggi? Apri l'app e dimmi che giorno è
 TRIGGER:-PT9H
 END:VALARM
 END:VEVENT
@@ -97,18 +97,18 @@ SEQUENCE:1
 DTSTART;TZID=Europe/Rome:20270101T180000
 DTEND;TZID=Europe/Rome:20270101T190000
 RRULE:FREQ=WEEKLY;BYDAY=FR
-SUMMARY:Ti alleni oggi? Apri l'app e scegli il giorno
-DESCRIPTION:L'app ti dice a quale allenamento sei arrivata. A fine seduta
-  dai un voto e premi "Salva allenamento".
+SUMMARY:Ti alleni oggi? Apri l'app e dimmi che giorno è
+DESCRIPTION:L'app ti mostra l'allenamento che ti tocca. A fine seduta dai
+  un voto e premi "Salva allenamento".
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
+DESCRIPTION:Ti alleni oggi? Apri l'app e dimmi che giorno è
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ti alleni oggi? Apri l'app e scegli il giorno
+DESCRIPTION:Ti alleni oggi? Apri l'app e dimmi che giorno è
 TRIGGER:-PT9H
 END:VALARM
 END:VEVENT

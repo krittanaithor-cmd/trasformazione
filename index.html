@@ -340,6 +340,8 @@ body{min-height:100vh;min-height:100lvh;min-height:var(--fullh,100lvh)}
 .del{padding:6px 12px;color:var(--mu);font-size:16px}
 #stwarn{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:96;padding:12px 16px;border-radius:18px;background:#8c2f45;color:#fff;font-size:14px}
 .pelvi ol{margin:10px 0 8px;padding-left:20px;font-size:15px;line-height:1.4}.pelvi li{margin:5px 0}.pelvi .cta{margin-top:12px}
+.wdays{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 4px}.wdays button{font:600 16px/1 inherit;font-family:inherit;color:#fff;padding:15px 8px;border-radius:18px;border:.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07)}.wdays button:last-child{grid-column:1/-1}.wdays .now{background:rgba(81,128,143,.55);border-color:rgba(207,231,238,.55)}.wdmsg{min-height:20px;color:#cfe7ee;margin:6px 0 0}
+.wdc{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}.wdc div{text-align:center;padding:8px 0;border-radius:12px;background:rgba(255,255,255,.05);color:var(--mu)}.wdc span{display:block;font-size:11.5px}.wdc b{font-size:16px}.wdc .on{background:rgba(81,128,143,.45);color:#fff}
 .ask{margin-top:14px}.ask .r{width:100%;background:none;border:0;color:#fff;text-align:left;font:inherit}
 .ask .gn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-weight:700;flex:none}
 .ask b{display:block;font-size:16px}.ask small{color:var(--mu);font-size:13px}.ask i{font-style:normal;font-size:11.5px;color:#cfe7ee;background:rgba(81,128,143,.35);padding:4px 9px;border-radius:99px;flex:none}
@@ -2588,15 +2590,21 @@ function estMin(d){let s=0;for(const e of d.ex){const r=LIB[e.id];if(r.an==='wal
 function dayProgress(d){let ok=0,tot=0,done=0;for(const e of d.ex){const n=isNaN(e.s)?1:+e.s;const k=Math.min(n,okSets(e.id));ok+=k;tot+=n;if(k>=n)done++}return {ok,tot,done}}
 // profili che scelgono il giorno da soli, senza seguire il calendario
 const FLEX={lei:1};
-const dayLbl=(prof,d)=>FLEX[prof]?'Giorno '+(PROFILES[prof].plan.findIndex(x=>x.d==d.d)+1):DAYL[d.d];
-function picked(prof){const x=store.get('oggi_'+prof,null);return x&&x.date===today()?x:null}
+const dayLbl=(prof,d)=>FLEX[prof]?'Allenamento '+(PROFILES[prof].plan.findIndex(x=>x.d==d.d)+1):DAYL[d.d];
+function picked(prof){const t=today(),s=store.get('sess_'+prof,[]).find(x=>x.date===t);if(s&&s.day!=null&&(s.saved||sessSummary(prof,t).sets))return {date:t,day:s.day};const x=store.get('giorno_'+prof,null);return x&&x.date===t?x:null}
 function nextDay(prof){const p=PROFILES[prof];const l=store.get('sess_'+prof,[]).filter(s=>s.saved&&s.day!=null).sort((a,b)=>a.date<b.date?-1:1);const i=l.length?p.plan.findIndex(d=>d.d==l[l.length-1].day):-1;return p.plan[(i+1)%p.plan.length]}
 function lastDone(prof,dn){const l=store.get('sess_'+prof,[]).filter(s=>s.saved&&s.day==dn&&s.date<today()).sort((a,b)=>a.date<b.date?-1:1);return l.length?l[l.length-1]:null}
 let ASK=null;
-function askDay(force){const pr=S.prof;if(!FLEX[pr]||(!force&&(picked(pr)||S.view!=='oggi')))return;const m=$('#modal');if(m&&m.classList.contains('show')){ASK='wait';return}ASK=null;const nx=nextDay(pr);
- modal(`<div class="kick">Ciao ${P().name}</div><h2>Che giorno è oggi?</h2><div class="group ask">${P().plan.map((d,i)=>{const l=lastDone(pr,d.d);return `<button class="r" data-askday="${d.d}"><span class="gn">${i+1}</span><span class="rt"><b>${d.name}</b><small>${l?'Fatto il '+ddmm(l.date):'Ancora da fare'} · ${estMin(d)} min</small></span>${d.d===nx.d?'<i>tocca a questo</i>':''}</button>`}).join('')}</div>`,'Oggi non mi alleno')}
-function askCycle(dn){modal(`<div class="kick">${dayLbl(S.prof,P().plan.find(d=>d.d==dn))}</div><h2>Hai le tue cose?</h2><p class="muted small">Serve solo per capire come arrivi all'allenamento.</p><div class="ask2"><button class="cta" data-askcyc="si" data-d="${dn}">Sì</button><button class="cta" data-askcyc="no" data-d="${dn}">No</button></div>`,'Preferisco non dirlo');$('#modal').dataset.askc=dn}
-function startDay(dn,cyc){const pr=S.prof;delete $('#modal').dataset.askc;$('#modal').classList.remove('show');store.set('oggi_'+pr,{date:today(),day:dn});
+const WEEK=[1,2,3,4,5,6,0];
+// box iniziale: lei dice il giorno della settimana, l'app le dà l'allenamento che le tocca
+function askDay(force){const pr=S.prof;if(!FLEX[pr]||(!force&&(picked(pr)||S.view!=='oggi')))return;const m=$('#modal');if(m&&m.classList.contains('show')){ASK='wait';return}ASK=null;const wd=new Date().getDay();
+ modal(`<div class="kick">Ciao ${P().name}</div><h2>Che giorno è oggi?</h2><div class="wdays">${WEEK.map(d=>`<button class="${d===wd?'now':''}" data-askwd="${d}">${DAYL[d]}</button>`).join('')}</div><p class="small wdmsg" id="wdmsg"></p>`,'Oggi non mi alleno')}
+// cambio manuale dell'allenamento
+function askPlan(){const pr=S.prof,nx=nextDay(pr);modal(`<div class="kick">${DAYL[new Date().getDay()]}</div><h2>Quale allenamento fai?</h2><div class="group ask">${P().plan.map((d,i)=>{const l=lastDone(pr,d.d);return `<button class="r" data-askday="${d.d}"><span class="gn">${i+1}</span><span class="rt"><b>${d.name}</b><small>${l?'Fatto il '+ddmm(l.date):'Ancora da fare'} · ${estMin(d)} min</small></span>${d.d===nx.d?'<i>tocca a questo</i>':''}</button>`}).join('')}</div>`,'Annulla')}
+function wdCount(prof){const c=[0,0,0,0,0,0,0];for(const x of new Set(store.get('sess_'+prof,[]).filter(s=>s.saved).map(s=>s.date)))c[new Date(x+'T12:00').getDay()]++;return c}
+function wdHtml(prof){const c=wdCount(prof);return `<div class="wdc">${WEEK.map(d=>`<div class="${c[d]?'on':''}"><span>${DAYL[d].slice(0,3)}</span><b>${c[d]||'–'}</b></div>`).join('')}</div><p class="muted small" style="margin-top:6px">Quante volte ti sei allenata in ogni giorno.</p>`}
+function askCycle(dn){const d0=P().plan.find(d=>d.d==dn);modal(`<div class="kick">${DAYL[new Date().getDay()]} · ti tocca ${d0.name}</div><h2>Hai le tue cose?</h2><p class="muted small">Serve solo per capire come arrivi all'allenamento.</p><div class="ask2"><button class="cta" data-askcyc="si" data-d="${dn}">Sì</button><button class="cta" data-askcyc="no" data-d="${dn}">No</button></div>`,'Preferisco non dirlo');$('#modal').dataset.askc=dn}
+function startDay(dn,cyc){const pr=S.prof;delete $('#modal').dataset.askc;$('#modal').classList.remove('show');store.set('giorno_'+pr,{date:today(),day:dn});
  const l=store.get('sess_'+pr,[]);let s=l.find(x=>x.date===today());if(!s){s={date:today(),day:dn};l.push(s)}if(!s.saved)s.day=dn;if(cyc)s.cyc=cyc;else delete s.cyc;s.u=Date.now();saveSess(pr,l);S.day=dn;renderDay();window.scrollTo(0,0)}
 const pelviDone=(prof,t)=>store.get('pelvi_'+prof,[]).some(x=>x.date===t&&x.ok);
 function pelviHtml(prof){if(!FLEX[prof])return '';const t=today(),ok=pelviDone(prof,t);let n=0;for(let i=0;i<7;i++)if(pelviDone(prof,addDays(t,-i)))n++;
@@ -2606,7 +2614,7 @@ function pelviHtml(prof){if(!FLEX[prof])return '';const t=today(),ok=pelviDone(p
  <button class="cta" data-pelvi>${ok?'Fatto oggi ✓':'Segna come fatto'}</button><p class="muted small" style="margin-top:8px">${n} ${n===1?'giorno':'giorni'} su 7</p></div>`}
 function growHtml(prof){const sv=store.get('sess_'+prof,[]).filter(s=>s.saved),rp=[...sv].sort((a,b)=>a.date<b.date?1:-1).find(s=>s.rpe);
  const tr=ALLIDS().filter(id=>unitOf(id)!=='cardio').map(id=>({id,t:trend(prof,id)})).filter(x=>x.t&&x.t.h.length>1).sort((a,b)=>b.t.pct-a.t.pct);const up=tr.filter(x=>x.t.pct>0).slice(0,3);
- return `<div class="card lg" data-view="progressi" style="cursor:pointer"><div class="kick">I tuoi progressi</div><p style="margin-top:4px"><b>${sv.length}</b> ${sv.length===1?'allenamento':'allenamenti'}${rp?` · ultima fatica <b>${rp.rpe}/10</b>`:''}</p>${up.length?up.map(x=>`<div class="gr"><span>${LIB[x.id].n}<small>${setTxt(x.id,x.t.f)} → ${setTxt(x.id,x.t.l)}</small></span><b class="pct up">+${x.t.pct}%</b></div>`).join(''):`<p class="muted small" style="margin-top:4px">${tr.length?'Carichi e ripetizioni come la prima volta: prova una ripetizione in più.':'Dalla seconda volta che ripeti un esercizio, qui vedi quanto sei migliorata.'}</p>`}</div>`}
+ return `<div class="card lg" data-view="progressi" style="cursor:pointer"><div class="kick">I tuoi progressi</div><p style="margin-top:4px"><b>${sv.length}</b> ${sv.length===1?'allenamento':'allenamenti'}${rp?` · ultima fatica <b>${rp.rpe}/10</b>`:''}</p>${wdHtml(prof)}${up.length?up.map(x=>`<div class="gr"><span>${LIB[x.id].n}<small>${setTxt(x.id,x.t.f)} → ${setTxt(x.id,x.t.l)}</small></span><b class="pct up">+${x.t.pct}%</b></div>`).join(''):`<p class="muted small" style="margin-top:4px">${tr.length?'Carichi e ripetizioni come la prima volta: prova una ripetizione in più.':'Dalla seconda volta che ripeti un esercizio, qui vedi quanto sei migliorata.'}</p>`}</div>`}
 function unsaved(){const s=store.get('sess_'+S.prof,[]).find(x=>x.date===today());if(s&&s.saved)return null;if(!sessSummary(S.prof,today()).sets)return null;const g=s&&s.day!=null?s.day:(guessDay(S.prof,today())||{}).d;return g??null}
 function bkDue(prof){const b=store.get('bk_'+prof,null);const n=store.get('sess_'+prof,[]).filter(s=>s.saved&&(!b||s.date>b)).length;return n>=8}
 function vOggi(){
@@ -2620,7 +2628,7 @@ function vOggi(){
  let h=`<div class="home"><section class="hm-h"><div class="kick">${dateS}</div><h1>Ciao ${nm}</h1>
  <p>${'Settimana '+Math.min(weekNo(S.prof),blockLen(p))+' di '+blockLen(p)+' · '}${d?(pr.done?`Allenamento in corso · ${pr.done} di ${d.ex.length} esercizi`:'Oggi si allena'):(fx?'Scegli tu quando allenarti':`Oggi recupero · ${DAYL[next.d].toLowerCase()} ${next.name.split('·')[0].trim()}`)}</p></section>
  ${unsaved()?`<div class="unsv lg"><p><b>Allenamento non ancora salvato</b><br><span class="muted small">Le serie sono al sicuro, manca la chiusura.</span></p><button class="cta sm" data-savews="${unsaved()}">Salva</button></div>`:''}<div class="nxt lg" ${fx&&!d?'data-ask':`data-open-day="${tgt.d}"`}><div class="ph">${dayThumb(tgt)}</div><div style="flex:1;min-width:0"><small>${d?'ALLENAMENTO DI OGGI':'PROSSIMO ALLENAMENTO'}</small><h3>${tgt.name}</h3><p>${fx?dayLbl(S.prof,tgt):d?'Oggi':DAYL[tgt.d]} · ${tgt.ex.length} esercizi · ${estMin(tgt)} min</p></div></div>
- <div class="duo"><div class="lg"><small>Allenamenti salvati</small><b>${weekSummary(S.prof,mondayOf()).n} di ${p.days.length}</b><div class="bar"><i style="width:${Math.min(100,weekSummary(S.prof,mondayOf()).n/p.days.length*100)}%"></i></div></div>
+ <div class="duo"><div class="lg"><small>Allenamenti salvati</small><b>${(n=>n>p.days.length?n+' · più del previsto':n+' di '+p.days.length)(weekSummary(S.prof,mondayOf()).n)}</b><div class="bar"><i style="width:${Math.min(100,weekSummary(S.prof,mondayOf()).n/p.days.length*100)}%"></i></div></div>
  <div class="lg" data-view="progressi" style="cursor:pointer"><small>Vita</small><b>${lastOf(l,'v')!=null?lastOf(l,'v')+' cm':'— cm'}</b><p>${lastOf(l,'w')!=null?'Peso '+lastOf(l,'w')+' kg':'Misurala domattina'}</p></div></div>`;
  if(bkDue(S.prof))h+=`<div class="unsv lg"><p><b>Fai una copia dei dati</b><br><span class="muted small">Due settimane di allenamenti sono solo su questo telefono.</span></p><button class="cta sm" data-share>Salva backup</button></div>`;
  if(fx)h+=growHtml(S.prof)+pelviHtml(S.prof);
@@ -2628,7 +2636,7 @@ function vOggi(){
  if(weekNo(S.prof)>blockLen(p))h+=`<div class="card lg"><div class="kick">Blocco di 3 mesi completato</div><h4 style="margin-top:4px">È ora del cambio</h4><p style="margin-top:4px">Nuovi carichi, nuovi esercizi: il corpo si adatta, e cambiare lo fa ripartire verso l'obiettivo.</p><button class="cta" data-newblock>Inizia il nuovo blocco</button></div>`;
  if(d)h+=`<div class="card lg"><div class="kick">Fase attuale · ${ph.w}</div><h4 style="margin-top:4px">${ph.t}</h4><p style="margin-top:4px">${ph.d}</p></div>`;
  h+=`</div>`;
- if(fx&&d)h+=`<div class="row2"><button class="lnk" data-ask>Cambia giorno</button></div>`;
+ if(fx&&d)h+=`<div class="row2"><button class="lnk" data-askplan>Cambia allenamento</button></div>`;
  if(fx&&!d)h+=`<button class="cta float" data-ask><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Mi alleno</button>`;
  if(d)h+=`<button class="cta float" data-open-day="${d.d}"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>${pr.ok?'Continua':'Inizia'}</button>`;
  return h;
@@ -2652,7 +2660,7 @@ function ring(ok,n){
 }
 function vDay(dn){
  const p=P();const d=p.plan.find(x=>x.d==dn);const ph=phaseIdx();const pr=dayProgress(d);const pp=dayPoster(d);const mus=dayMus(d);
- let h=`<div class="dh ${pp?'':'nopic'}">${pp?`<img src="${pp}" alt="">`:bodyMap(mus.slice(0,6))}<div class="ttl"><div class="kick">${dayLbl(S.prof,d)} · ${p.phases[ph].t.split('·')[0].trim()}</div><h1>${d.name}</h1><p>${d.ex.length} esercizi · circa ${estMin(d)} minuti</p></div></div>
+ let h=`<div class="dh ${pp?'':'nopic'}">${pp?`<img src="${pp}" alt="">`:bodyMap(mus.slice(0,6))}<div class="ttl"><div class="kick">${FLEX[S.prof]&&(picked(S.prof)||{}).day==d.d?DAYL[new Date().getDay()]:dayLbl(S.prof,d)} · ${p.phases[ph].t.split('·')[0].trim()}</div><h1>${d.name}</h1><p>${d.ex.length} esercizi · circa ${estMin(d)} minuti</p></div></div>
  <div class="stats"><div class="stat"><small>Completati</small><b>${pr.done} di ${d.ex.length}</b></div><div class="stat"><small>Serie</small><b>${pr.ok} / ${pr.tot}</b></div><div class="stat"><small>Durata</small><b>${(()=>{const m=durMin(store.get('sess_'+S.prof,[]).find(x=>x.date===today()));return m?m+" min":'—'})()}</b></div></div>
  ${(()=>{const last=diary(S.prof,40).find(x=>x.date!==today()&&x.ss.day==d.d&&(x.ss.note||x.ss.rpe||x.ex.some(e=>e.notes.length)));return last?`<div class="card" style="margin-top:12px"><div class="kick">L'ultima volta · ${ddmm(last.date)}</div>${diaryHtml(last).replace('class="dy"','class="dy last"')}</div>`:''})()}${(store.get('sess_'+S.prof,[]).find(x=>x.date===today())||{}).cyc==='si'?`<div class="note hot" style="margin-top:12px"><b>Oggi vai a sensazione.</b> Se ti senti bene, allenati normalmente. Se sei scarica, togli una serie a ogni esercizio. Con dolore forte, riposo o una camminata.</div>`:''}<div class="card warm" style="margin-top:12px"><b>Riscaldamento · 6–8 minuti</b><p class="small" style="margin-top:4px">5' di cyclette o tapis + 2 serie leggere del primo esercizio (12 rip con il 40%, 6 rip con il 70%).</p></div>
  <div class="sec">Esercizi</div><div class="group">`;
@@ -2912,6 +2920,8 @@ document.addEventListener('click',ev=>{flushNote();
  const t=ev.target.closest('button,[data-open-day],[data-ask],[data-ex],[data-view],[data-mdclose]');if(!t)return;
  if(t.hasAttribute('data-finish')){closeEx();setTimeout(()=>{const n=$('#sessnote');n&&n.scrollIntoView({behavior:'smooth',block:'center'})},450);return}
  if(t.hasAttribute('data-ask')){askDay(true);return}
+ if(t.hasAttribute('data-askplan')){askPlan();return}
+ if(t.dataset.askwd!=null){const wd=new Date().getDay();if(+t.dataset.askwd!==wd){$('#wdmsg').textContent='Oggi è '+DAYL[wd].toLowerCase()+': tocca '+DAYL[wd].toLowerCase()+' per iniziare.';return}askCycle(nextDay(S.prof).d);return}
  if(t.hasAttribute('data-pelvi')){const k='pelvi_'+S.prof,d=today(),l=store.get(k,[]);let e=l.find(x=>x.date===d);if(!e){e={date:d};l.push(e)}e.ok=!e.ok;e.u=Date.now();store.set(k,l);ghLater();render();return}
  if(t.dataset.askday){askCycle(+t.dataset.askday);return}
  if(t.dataset.askcyc){startDay(+t.dataset.d,t.dataset.askcyc);return}
